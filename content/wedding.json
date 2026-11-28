@@ -1,0 +1,61 @@
+{
+  "sample": true,
+  "couple": ["Amelia", "Oliver"],
+  "date": "2027-10-16",
+  "timeZone": "America/Los_Angeles",
+  "location": "Napa Valley, California",
+  "welcome": "The best moments are the ones we share. We can’t wait to gather our favorite people for a weekend of good food, good wine, and dancing under the stars.",
+  "hero": {
+    "src": "images/hero.webp",
+    "smallSrc": "images/hero-small.webp",
+    "alt": "A couple walks hand in hand through a vineyard at sunset"
+  },
+  "story": {
+    "title": "It started with a wrong turn.",
+    "paragraphs": [
+      "On a road trip through wine country, a missed exit led us to the same little roadside café. One coffee became two, and a chance conversation turned into a ritual of taking the long way home.",
+      "Five years later, on a quiet walk through the vineyards, Oliver asked Amelia to marry him. We’re returning to the place that brought us together, and this time we get to bring you with us."
+    ],
+    "photo": { "src": "images/olive-grove.webp", "alt": "A couple sits together in an olive grove" }
+  },
+  "details": {
+    "venue": "The Olive House",
+    "address": "100 Olive Lane, Napa Valley, California",
+    "ceremony": "Ceremony on the lawn at 4:30 PM. Please arrive by 4:00 PM.",
+    "reception": "Cocktails on the terrace, followed by dinner and dancing.",
+    "dressCode": "Garden formal. The ceremony is on grass, so block heels and flats are welcome.",
+    "directionsUrl": ""
+  },
+  "schedule": [
+    { "time": "4:00 PM", "title": "Guest arrival", "description": "Find a seat on the lawn and say hello before the ceremony." },
+    { "time": "4:30 PM", "title": "The ceremony", "description": "Join us among the olive trees as we exchange vows." },
+    { "time": "5:00 PM", "title": "Cocktail hour", "description": "Drinks and small bites on the terrace." },
+    { "time": "6:30 PM", "title": "Dinner & dancing", "description": "Dinner, toasts, and a night on the dance floor." }
+  ],
+  "gallery": [
+    { "src": "images/hands.webp", "alt": "The couple holds hands in golden grass" },
+    { "src": "images/villa.webp", "alt": "A vineyard villa framed by cypress trees" },
+    { "src": "images/bouquet.webp", "alt": "White calla lilies rest on pale linen" }
+  ],
+  "travel": [
+    { "title": "Getting here", "description": "Oakland and San Francisco are the closest major airports. Plan for about 90 minutes by car, with extra time for Bay Area traffic.", "url": "" },
+    { "title": "Where to stay", "description": "Downtown Napa has hotels and guesthouses within walking distance of restaurants. Room block details will appear here closer to the wedding.", "url": "" },
+    { "title": "On the day", "description": "On-site parking is available. If you plan to use a rideshare, schedule your return trip ahead of time.", "url": "" }
+  ],
+  "party": [
+    { "name": "Sophie", "role": "Maid of honor" },
+    { "name": "James", "role": "Best man" }
+  ],
+  "faq": [
+    { "question": "What should I wear?", "answer": "Garden formal. The ceremony is on grass, so block heels and flats are welcome. Bring a light layer for the evening." },
+    { "question": "When should I arrive?", "answer": "Please arrive by 4:00 PM so you can find a seat before the 4:30 PM ceremony." },
+    { "question": "Is there parking at the venue?", "answer": "Yes, complimentary parking is available on site." },
+    { "question": "Can I bring children or a plus-one?", "answer": "Please refer to the names on your invitation. The celebration is planned for the guests listed there." }
+  ],
+  "registry": {
+    "message": "Sharing the day with you is the best gift. If you’d like to give something, registry links will be added here.",
+    "links": []
+  },
+  "rsvp": { "deadline": "2027-09-18", "providerUrl": "" },
+  "contact": { "message": "Contact details will be shared with your invitation.", "email": "" }
+}

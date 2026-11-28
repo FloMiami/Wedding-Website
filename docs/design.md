@@ -1,0 +1,27 @@
+# Product and design
+
+The site gives guests a date and location at a glance, then supports three paths from the invitation: learn about the wedding and itinerary, plan travel, or check RSVP availability. Story and photography are available as guests scroll. The launch uses sample content and leaves RSVP inactive.
+
+## Direction
+
+Luxury editorial was the first choice. Large high-contrast serif type, warm paper, olive and wine tones, generous margins, and local cinematic photography evoke a printed invitation. The content borrows modern minimalism’s scan-friendly headings and straightforward navigation. Success means the site still reads clearly at 320 CSS pixels with keyboard navigation and with image loading delayed.
+
+| Rank | Direction | Tradeoff and reference |
+| --- | --- | --- |
+| 1 | Luxury editorial | The strongest photographic opening. Requires careful cropping and overlay contrast. The anchor masthead concept is visible in [Start Bootstrap Creative](https://github.com/StartBootstrap/startbootstrap-creative), MIT. |
+| 2 | Modern minimalist | Easy to scan and fast to load. Less visual distinction with placeholder photos. [Jekyll Minima](https://github.com/jekyll/minima), MIT. |
+| 3 | Romantic contemporary | Welcoming split panels and ceremony timeline, with a higher risk of ornament crowding mobile content. [Ram & Antara](https://github.com/rampatra/wedding-website), GPL-3.0. |
+
+Public reference layouts and license files were consulted for inspiration. Premium vendor showcase requests were blocked by the network proxy. No reference templates or assets are included.
+
+Accessible day-of information and travel details were prioritized ahead of a countdown, account system, or embedded maps. The guest-flow examples in [Cloudzyro](https://github.com/Cloudzyro/template-wedding) and [FormTango](https://github.com/formtango/wedding-website-template) informed the itinerary, travel and RSVP states. The quality target is [WCAG 2.2 AA](https://github.com/w3c/wcag/blob/main/guidelines/index.html), supported by browser and automated checks plus human review before a real invitation is sent.
+
+## Architecture and acceptance
+
+Node prerenders a single accessible HTML page from versioned JSON. Compared with Astro and Eleventy, this small one-page project needs fewer moving parts. Compared with client-only rendering, key copy and anchors remain available before JavaScript runs. CSS handles presentation. JavaScript enhances the mobile navigation and native photo dialog. The site requires no runtime packages or backend, and the RSVP provider can be configured independently.
+
+Release acceptance requires successful production build and base-path checks, no missing assets or console errors, keyboard-accessible navigation and gallery, responsive layouts, clear inactive RSVP behavior, and successful automation on the artifact Pages will deploy. The site recognizes reduced-motion settings. Local photos use compressed WebP, and the hero has a smaller mobile variant. The optional countdown was omitted to give the wedding date visual priority.
+
+## Engineering practices
+
+Project instructions, centralized content, and documented decisions capture durable context. Independent research, deterministic browser checks, and separate review passes provide evidence against the acceptance criteria. Findings are corrected and rechecked before release. Automated deployment is gated on verification. Agent infrastructure, reusable evaluation frameworks, and a CMS are deferred until the project has a demonstrated need for them.
