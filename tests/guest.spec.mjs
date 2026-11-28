@@ -4,9 +4,17 @@ import { expect, test } from '@playwright/test';
 
 const content = JSON.parse(await readFile(new URL('../content/wedding.json', import.meta.url), 'utf8'));
 
-const coreSections = [
-  'story', 'details', 'schedule', 'gallery', 'travel', 'faq', 'rsvp',
-];
+const coreSections = {
+  story: content.story,
+  details: content.details,
+  schedule: content.schedule?.length,
+  gallery: content.gallery?.length,
+  travel: content.travel?.length,
+  faq: content.faq?.length,
+  rsvp: content.rsvp,
+};
+const firstMenuTarget = ['details', 'story', 'schedule', 'gallery', 'travel', 'faq', 'rsvp']
+  .find(id => coreSections[id]);
 
 test('the production site loads its own assets and has valid internal navigation', async ({ page }) => {
   const runtimeErrors = [];
@@ -27,8 +35,10 @@ test('the production site loads its own assets and has valid internal navigation
     await expect(page.getByRole('heading', { level: 1 })).toContainText(name);
   }
   await expect(page.locator('main')).toBeVisible();
-  for (const section of coreSections) {
-    await expect(page.locator(`#${section}`)).toBeVisible();
+  for (const [section, configured] of Object.entries(coreSections)) {
+    const landmark = page.locator(`#${section}`);
+    if (configured) await expect(landmark).toBeVisible();
+    else await expect(landmark).toHaveCount(0);
   }
 
   const invalidTargets = await page.locator('a[href^="#"]').evaluateAll(links =>
@@ -50,7 +60,8 @@ test('the production site loads its own assets and has valid internal navigation
   }
 
   const images = page.locator('main img[src]');
-  expect(await images.count()).toBeGreaterThan(0);
+  const expectedPhotos = [content.hero, content.story?.photo, ...(content.gallery ?? [])].filter(Boolean);
+  await expect(images).toHaveCount(expectedPhotos.length);
   for (const image of await images.all()) {
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate(element => element.naturalWidth)).toBeGreaterThan(0);
@@ -78,6 +89,7 @@ for (const viewport of [
 }
 
 test('a phone guest can open navigation and reach wedding information', async ({ page }) => {
+  test.skip(!firstMenuTarget, 'The invitation has no navigation sections');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./');
   const menu = page.getByRole('button', { name: /menu/i });
@@ -85,13 +97,14 @@ test('a phone guest can open navigation and reach wedding information', async ({
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await menu.click();
   await expect(menu).toHaveAttribute('aria-expanded', 'true');
-  await page.locator('nav a[href="#details"]').click();
-  await expect(page).toHaveURL(/#details$/);
+  await page.locator(`nav a[href="#${firstMenuTarget}"]`).click();
+  expect(new URL(page.url()).hash).toBe(`#${firstMenuTarget}`);
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
-  await expect(page.locator('#details')).toBeVisible();
+  await expect(page.locator(`#${firstMenuTarget}`)).toBeVisible();
 });
 
 test('a keyboard guest can open and dismiss a gallery image and keep their place', async ({ page }) => {
+  test.skip(!coreSections.gallery, 'The invitation has no gallery');
   await page.goto('./');
   const photos = page.getByRole('link', { name: /view photo/i });
   const photo = photos.first();
@@ -116,15 +129,19 @@ test('a keyboard guest can open and dismiss a gallery image and keep their place
 
 test('FAQ answers open and RSVP shows its configured availability', async ({ page }) => {
   await page.goto('./');
-  const question = page.locator('#faq details').first();
-  await expect(question).not.toHaveAttribute('open');
-  await question.locator('summary').focus();
-  await page.keyboard.press('Enter');
-  await expect(question).toHaveAttribute('open', '');
+  test.skip(!coreSections.faq && !coreSections.rsvp, 'The invitation has no FAQ or RSVP');
+  if (coreSections.faq) {
+    const question = page.locator('#faq details').first();
+    await expect(question).not.toHaveAttribute('open');
+    await question.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(question).toHaveAttribute('open', '');
+  }
+  if (!coreSections.rsvp) return;
   const rsvp = page.locator('#rsvp');
   if (content.rsvp.providerUrl && !content.sample) {
     const providerLink = rsvp.getByRole('link', { name: /rsvp/i });
-    await expect(providerLink).toHaveAttribute('href', content.rsvp.providerUrl);
+    await expect(providerLink).toHaveAttribute('href', new URL(content.rsvp.providerUrl).href);
   } else {
     await expect(rsvp.getByText(/RSVP is not open yet/i)).toBeVisible();
   }
@@ -136,6 +153,7 @@ test('automated WCAG checks pass on the page and open gallery', async ({ page })
   const standard = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
   const initial = await new AxeBuilder({ page }).withTags(standard).analyze();
   expect(initial.violations).toEqual([]);
+  if (!coreSections.gallery) return;
 
   await page.getByRole('link', { name: /view photo/i }).first().click();
   const gallery = await new AxeBuilder({ page }).withTags(standard).analyze();

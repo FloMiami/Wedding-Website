@@ -25,3 +25,19 @@ Release acceptance requires successful production build and base-path checks, no
 ## Engineering practices
 
 Project instructions, centralized content, and documented decisions capture durable context. Independent research, deterministic browser checks, and separate review passes provide evidence against the acceptance criteria. Findings are corrected and rechecked before release. Automated deployment is gated on verification. Agent infrastructure, reusable evaluation frameworks, and a CMS are deferred until the project has a demonstrated need for them.
+
+## Verification and release status
+
+The sample build passed the Playwright suite at the Pages subpath in Chromium. Coverage includes 320, 390, 768 and 1440 CSS pixel layouts, required assets, internal links, browser errors, keyboard focus and reduced motion, gallery and FAQ interactions, optional-content fixtures, RSVP provider configuration, and axe checks for the page and gallery. Independent browser walkthroughs covered six guest journeys. Visual review checked 320, 390, 820 and 1440 CSS pixel layouts. The engineering review found no critical or high-severity issues after corrections.
+
+Lighthouse 13.6.0 scored the local production build 99/100/100 on mobile and 100/100/100 on desktop for performance, accessibility and best practices. To reproduce, start the production preview at `/Wedding-Website/` using the README command, then run:
+
+```sh
+npx --yes lighthouse@13.6.0 http://127.0.0.1:4173/Wedding-Website/ \
+  --chrome-flags='--headless' \
+  --only-categories=performance,accessibility,best-practices
+```
+
+Set `CHROME_PATH` if Lighthouse needs the path to your browser and add `--preset=desktop` for the desktop audit. Local Lighthouse and axe results cover automated checks. Real guest feedback and live Pages verification remain outstanding.
+
+The initial push to `main` succeeded. The cloud network denied access to the Pages settings API and the expected public URL, so remote CI and deployment status could not be verified. See the README for the Pages activation steps. Travel, registry, contact, and RSVP links need approved information from the couple before sending invitations.
