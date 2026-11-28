@@ -3,36 +3,42 @@ import { expect, test } from '@playwright/test';
 
 const content = JSON.parse(await readFile(new URL('../content/wedding.json', import.meta.url), 'utf8'));
 
-test('phone guests can open silently with reduced motion and turn music on and off', async ({ page }) => {
+test('the full phone envelope opens on tap, starts full-volume music, and can be replayed', async ({ page }) => {
   test.skip(!content.envelope || !content.music, 'Envelope music is disabled');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
   const gate = page.locator('#invitation-gate');
+  const activation = gate.getByRole('button', { name: 'Open invitation and play music' });
+  const audio = page.locator('#invitation-audio');
   await expect(gate).toBeVisible();
+  await expect(gate).toHaveText(content.couple.map(name => [...name][0]).join(' & '));
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-  await gate.getByRole('button', { name: 'Open silently' }).click();
+  await expect.poll(() => page.locator('body').evaluate(el => getComputedStyle(el).overflow)).toBe('hidden');
+  await expect.poll(() => gate.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await activation.click({ position: { x: 10, y: 10 } });
   await expect(gate).toBeHidden();
   await expect(page.locator('main')).toBeFocused();
-  const music = page.getByRole('button', { name: /music/i });
-  await expect(music).toHaveAttribute('aria-pressed', 'false');
-  await music.click();
-  await expect(music).toHaveAttribute('aria-pressed', 'true');
-  await music.click();
-  await expect(music).toHaveAttribute('aria-pressed', 'false');
+  await expect.poll(() => audio.evaluate(el => [el.paused, el.volume, el.controls])).toEqual([false, 1, false]);
+  await expect(page.getByRole('button', { name: /mute|silently|music/i })).toHaveCount(0);
   await page.reload();
   await expect(gate).toBeHidden();
   await page.getByRole('button', { name: 'Replay envelope' }).click();
   await expect(gate).toBeVisible();
-  await gate.getByRole('button', { name: 'Open with music' }).click();
+  await activation.focus();
+  await page.keyboard.press('Enter');
   await expect(gate).toBeHidden();
-  await expect(music).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => audio.evaluate(el => el.paused)).toBe(false);
 });
 
 test('guest deep links open directly and calendar download uses the configured instants', async ({ page }) => {
   test.skip(!content.event || !content.details, 'Calendar is disabled');
   await page.goto('./#details');
   await expect(page.locator('#invitation-gate')).toBeHidden();
+  await expect(page.locator('#details')).toContainText(content.details.address);
+  const directions = page.getByRole('link', { name: 'Open in Google Maps' });
+  const mapsUrl = content.details.directionsUrl;
+  if (mapsUrl) await expect(directions).toHaveAttribute('href', new URL(mapsUrl).href);
   const downloadEvent = page.waitForEvent('download');
   await page.getByRole('link', { name: 'Add to calendar' }).click();
   const download = await downloadEvent;
@@ -41,6 +47,8 @@ test('guest deep links open directly and calendar download uses the configured i
   const utc = value => new Date(value).toISOString().replace(/[-:]|\.\d{3}/g, '');
   expect(calendar).toContain(`DTSTART:${utc(content.event.start)}\r\n`);
   expect(calendar).toContain(`DTEND:${utc(content.event.end)}\r\n`);
+  const location = calendar.replace(/\r\n /g, '').split('\r\n').find(line => line.startsWith('LOCATION:'));
+  expect(location.replace(/\\,/g, ',')).toContain(content.details.address);
 });
 
 test('countdown renders venue-start time and stays at zero after the event starts', async ({ page }) => {

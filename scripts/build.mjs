@@ -27,6 +27,7 @@ function dateLabel(value, options) {
   return new Intl.DateTimeFormat('en-US', { ...options, timeZone: 'UTC' }).format(date);
 }
 const fullDate = dateLabel(content.date, { dateStyle: 'full' });
+const heroDate = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).format(new Date(content.date + 'T00:00:00Z'));
 const shortDate = dateLabel(content.date, { month: 'long', day: 'numeric', year: 'numeric' });
 const names = content.couple.map(e);
 const couple = names.join(' &amp; ');
@@ -84,8 +85,9 @@ const venueTime = schedule?.length ? new Intl.DateTimeFormat('en-US', {
 const email = contact?.email || '';
 if (email && !/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email)) throw new Error('Invalid contact email');
 
+const bow = { src: 'images/IMG_2565.jpeg' };
 const heroSmall = content.hero?.smallSrc ? { src: content.hero.smallSrc } : null;
-const photos = [content.hero, heroSmall, story?.photo, content.footerPhoto, ...(gallery ?? [])].filter(Boolean);
+const photos = [content.envelope ? bow : null, content.hero, heroSmall, story?.photo, content.footerPhoto, ...(gallery ?? [])].filter(Boolean);
 await Promise.all(photos.map(async photo => {
   const file = await stat('public/' + imagePath(photo)).catch(error => {
     if (error.code === 'ENOENT') throw new Error('Missing image: ' + photo.src, { cause: error });
@@ -114,17 +116,12 @@ const html = `<!doctype html>
 <script src="site.js" defer></script>
 </head>
 <body>
-${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title">
+${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" data-event-date="${e(content.date)}">
   <div class="gate-paper" aria-hidden="true"><div class="gate-flap"><div class="flap-ink"></div></div><div class="gate-fold"></div></div>
-  <div class="gate-content">
-    <p class="eyebrow">${content.sample ? 'Sample invitation' : 'A wedding invitation'}</p>
-    <p id="gate-title" class="gate-monogram">${initials}</p>
-    <button class="gate-seal" type="button" data-open>
-      <img src="envelope-bow.svg" alt="">
-      <span class="eyebrow">${content.music ? 'Open with music' : 'Open invitation'}</span>
-    </button>
-    ${content.music ? '<button class="quiet-open" type="button" data-open data-silent>Open silently</button>' : ''}
-  </div>
+  <p id="gate-title" class="gate-monogram" tabindex="-1" autofocus>${initials}</p>
+  <button class="gate-open" type="button" aria-label="${content.music ? 'Open invitation and play music' : 'Open invitation'}">
+    <img class="gate-seal" src="${imagePath(bow)}" alt="">
+  </button>
 </dialog>` : ''}
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="header" id="top">
@@ -141,7 +138,7 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title">
     <div class="hero-content">
       <p class="eyebrow">We’re getting married</p>
       <h1 id="couple">${names[0]} <em>&amp;</em> ${names[1]}</h1>
-      <p class="hero-meta"><time datetime="${e(content.date)}">${dateLabel(content.date, {day:'numeric', month:'long', year:'numeric'}).replace(/^(\w+) (\d+), (\d+)$/, '$2 $1 $3')}</time><span aria-hidden="true"></span>${e(content.location)}</p>
+      <p class="hero-meta"><time datetime="${e(content.date)}">${heroDate}</time><span aria-hidden="true"></span>${e(content.location)}</p>
       ${rsvp ? '<a class="button hero-button" href="#rsvp">Confirm attendance</a>' : ''}
     </div>
     <a class="hero-down" href="#welcome" aria-label="Continue to the invitation">↓</a>
@@ -181,7 +178,6 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title">
     <div class="invitation-card" data-reveal>
       <p class="event-date"><time datetime="${e(content.date)}">${fullDate}</time></p>
       <h3>${e(details.venue)}</h3><p>${e(details.address)}</p>
-      ${content.sample ? '<p class="venue-sample">Sample venue and address</p>' : ''}
       <p>${e(details.ceremony)}</p><p>${e(details.reception)}</p>
       <div class="card-actions">
         ${details.directionsUrl ? `<a class="button" href="${httpsUrl(details.directionsUrl)}">Open in Google Maps</a>` : ''}
@@ -219,7 +215,8 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title">
   ${travel?.length || content.airports?.length || content.hotels?.length ? section('travel', 'Travel &amp; accommodations', `
     <div class="travel-grid">${(travel ?? []).map(item => `<div>${engraving(item.art)}<h3>${e(item.title)}</h3><p>${e(item.description)}</p>${external(item.url, item.linkLabel ?? 'More information')}</div>`).join('')}</div>
     ${travelGroup('Airports', content.airports, 'plane')}
-    ${travelGroup('Where to stay', content.hotels, 'estate')}`, 'travel', 'For our guests') : ''}
+    ${travelGroup('Where to stay', content.hotels, 'estate')}
+    ${details ? `<div class="travel-venue"><h3>${e(details.venue)}</h3><p>${e(details.address)}</p>${external(details.directionsUrl, 'Directions to the venue')}</div>` : ''}`, 'travel', 'For our guests') : ''}
   ${localGuide?.length ? section('guide', 'While you’re here', `<div class="guide-grid">${localGuide.map(item => `<article class="dark-card">${engraving(item.art)}<h3>${e(item.title)}</h3><p>${e(item.description)}</p></article>`).join('')}</div>`, 'guide', 'The local guide') : ''}
   ${receptionMenu?.courses?.length ? section('food-menu', 'Food menu', `
     ${ornaments('table')}
@@ -240,7 +237,7 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title">
     <a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
-${content.envelope && content.music ? '<button class="audio-toggle" type="button" aria-pressed="false" hidden>Music <span>off</span></button><audio id="invitation-audio" src="invitation.mp3" loop preload="none"></audio>' : ''}
+${content.envelope && content.music ? '<audio id="invitation-audio" src="invitation.mp3" loop preload="none"></audio>' : ''}
 </body>
 </html>
 `;

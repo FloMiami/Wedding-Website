@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 const content = JSON.parse(await readFile(new URL('../content/wedding.json', import.meta.url), 'utf8'));
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem('invitation-opened', 'yes'));
+  await page.addInitScript(date => sessionStorage.setItem(`invitation-opened:${date}`, 'yes'), content.date);
 });
 
 const coreSections = {

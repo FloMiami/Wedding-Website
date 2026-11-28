@@ -112,7 +112,6 @@ h3 { font-size: clamp(1.75rem, 3vw, 2.35rem); }
 .details-grid > div, .travel-grid > div { border-top: 1px solid currentColor; padding-top: 1.1rem; }
 .details-grid h3, .travel-grid h3 { margin-bottom: .75rem; }
 .details-grid p + p { margin-top: .5rem; }
-.venue-sample { font-size: .82rem; }
 .details > .wrap > .text-link { margin-top: 1.8rem; }
 .schedule-list, .faq-list { max-width: 49rem; margin: 2.5rem auto 0; border-top: 1px solid var(--line); padding: 0; }
 .schedule-list li { display: grid; grid-template-columns: minmax(5.5rem, 24%) 1fr; gap: 1rem; border-bottom: 1px solid var(--line); padding: 1.35rem 0; }
@@ -217,13 +216,10 @@ dialog::backdrop { background: #13120fdf; }
   position: absolute; inset: 0; clip-path: polygon(0 20%, 50% 60%, 100% 20%, 100% 100%, 0 100%);
   background: linear-gradient(34deg, #ddd2c4, #f9f4ee 50%, #e5dbce);
 }
-.gate-content { position: relative; z-index: 1; text-align: center; padding: 2rem; }
-.gate-monogram { font: italic clamp(6rem, 18vw, 13rem)/.95 var(--serif); letter-spacing: -.05em; text-shadow: 1px 1px #fffaf5; }
-.gate-seal {
-  display: grid; place-items: center; width: 5rem; height: 5rem; border-radius: 50%;
-  background: #25211f; color: var(--white); outline: 1px solid #25211f; outline-offset: 4px; margin: 1.35rem auto 1.75rem;
-}
-.gate-seal .engraving { width: 3.4rem; }
+.opening { animation: gate-fade .92s both; }
+@keyframes gate-fade { 52% { opacity: 1; } to { opacity: 0; } }
+
+.engraving { width: 3.4rem; }
 .quiet-open { display: block; margin: .6rem auto 0; min-height: 44px; border: none; background: transparent; text-decoration: underline; text-underline-offset: .25em; }
 .opening { animation: gate-fade .76s both; }
 .opening .gate-seal { animation: unseal .35s both; }
@@ -338,17 +334,25 @@ dialog::backdrop { background: #13120fdf; }
   mask-image: radial-gradient(circle, transparent 20%, #000 24%);
   mask-size: 9px 9px;
 }
-.gate-monogram { color: #5e544a; text-shadow: 1px 2px #fffcf5, -1px -1px #d1c4b3; }
-.gate-seal {
-  width: min(13rem, 52vw); height: auto; border-radius: 0; background: transparent; color: var(--ink);
-  outline: none; border: 0; margin: .75rem auto 0; padding: .35rem; transition: transform .28s cubic-bezier(.2,1.6,.45,1);
+.gate-open {
+  position: absolute; inset: 0; z-index: 2; width: 100%; padding: 0; border: 0;
+  background: transparent; color: #5e544a; mix-blend-mode: multiply;
 }
-.gate-seal img { width: 100%; filter: drop-shadow(1px 9px 8px #1f17184a); }
-.gate-seal .eyebrow { margin: .85rem 0 0; }
-.gate-seal:focus-visible { outline: 2px solid currentColor; }
-.gate-seal:hover { transform: translateY(-6px) rotate(-2deg); }
-.gate-seal:active { transform: scale(.96); }
-.opening { animation-duration: .92s; }
+.gate-open:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; }
+.gate-monogram {
+  position: absolute; top: 34%; left: 50%; z-index: 2; translate: -50% -50%;
+  color: #5e544a; pointer-events: none;
+  font: italic clamp(3.6rem, 11vw, 6.4rem)/.95 var(--serif);
+  letter-spacing: -.055em; text-shadow: 1px 1px #fffaf5, -1px -1px #d1c4b3;
+}
+.gate-monogram:focus { outline: none; }
+.gate-seal {
+  position: absolute; top: 58%; left: 50%; translate: -50% -34%; width: min(29rem, 95vw, 70svh);
+  mix-blend-mode: multiply; filter: contrast(1.07) brightness(1.03);
+  transition: transform .28s cubic-bezier(.2,1.6,.45,1);
+}
+.gate-open:hover .gate-seal { transform: translateY(-5px) rotate(-1deg); }
+.gate-open:active .gate-seal { transform: scale(.97); }
 .opening .gate-seal { animation: bow-release .48s both; }
 .opening .gate-flap { transform: rotateX(174deg); transition: transform .76s .12s cubic-bezier(.21,1.19,.45,1); }
 .opening .gate-fold { transform: translateY(100%); transition: transform .66s .19s cubic-bezier(.45,0,.55,1); }
@@ -386,7 +390,7 @@ dialog::backdrop { background: #13120fdf; }
 .registry-preview summary { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .opening .gate-seal { animation: none; }
-  .gate-seal:hover, .gate-seal:active, .opening .gate-flap, .opening .gate-fold { transform: none; }
+  .gate-open:hover .gate-seal, .gate-open:active .gate-seal, .opening .gate-flap, .opening .gate-fold { transform: none; }
 }
 @media (min-width: 46.001rem) {
   .gallery-grid a { flex: 0 0 36%; }
@@ -397,3 +401,5 @@ dialog::backdrop { background: #13120fdf; }
 }
 @keyframes timeline-dot { from { scale: 0; } to { scale: 1; } }
 @keyframes timeline-art { from { translate: 12px 0; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+
+.travel-venue { margin-top: 2.4rem; text-align: center; }

@@ -72,26 +72,12 @@ if (dialog?.showModal && photoLinks.length) {
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const gate = document.querySelector('#invitation-gate');
 const player = document.querySelector('#invitation-audio');
-const musicToggle = document.querySelector('.audio-toggle');
+const gateSessionKey = `invitation-opened:${gate?.dataset.eventDate ?? ''}`;
 let opened = false;
 try {
-  opened = sessionStorage.getItem('invitation-opened') === 'yes';
+  opened = sessionStorage.getItem(gateSessionKey) === 'yes';
 } catch {
   // Browsers can restrict storage. The invitation still opens normally.
-}
-
-if (player && musicToggle) {
-  musicToggle.hidden = false;
-  const reflectPlayback = () => {
-    musicToggle.setAttribute('aria-pressed', String(!player.paused));
-    musicToggle.querySelector('span').textContent = player.paused ? 'off' : 'on';
-  };
-  player.addEventListener('play', reflectPlayback);
-  player.addEventListener('pause', reflectPlayback);
-  musicToggle.addEventListener('click', () => {
-    if (player.paused) player.play().catch(reflectPlayback);
-    else player.pause();
-  });
 }
 
 const replay = document.querySelector('.replay-gate');
@@ -116,10 +102,12 @@ if (gate?.showModal) {
       showEnvelope();
     });
   }
-  gate.addEventListener('click', event => {
+  gate.querySelector('.gate-open').addEventListener('click', () => {
     if (gate.classList.contains('opening')) return;
-    const silent = event.target.closest('[data-silent]');
-    if (player && !silent) player.play().catch(() => {});
+    if (player) {
+      player.volume = 1;
+      player.play().catch(() => {});
+    }
     gate.classList.add('opening');
     revealTimer = setTimeout(() => gate.close(), motion.matches ? 0 : 920);
   });
@@ -129,7 +117,7 @@ if (gate?.showModal) {
     root.classList.add('invitation-revealed');
     document.querySelector('main').focus({ preventScroll: true });
     try {
-      sessionStorage.setItem('invitation-opened', 'yes');
+      sessionStorage.setItem(gateSessionKey, 'yes');
     } catch {
       // Navigation remains usable without storage.
     }

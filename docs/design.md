@@ -2,9 +2,9 @@
 
 ## Black-tie revision
 
-The invitation opens through a replayable cream-paper envelope with an embossed monogram, a perforated flap edge, and an original satin bow illustration. Warm ivory, ink, and restrained taupe frame a monochrome formal portrait and new line drawings. Core event details are available through direct links and without JavaScript. The carousel uses native scroll snap and keeps the existing keyboard-friendly photo viewer. An explicit music choice starts a local audio loop. CSS handles motion and respects reduced-motion settings.
+The invitation opens through a replayable cream-paper envelope with an embossed monogram, a perforated flap edge, and a glossy satin bow image. Warm ivory, ink, and restrained taupe frame a monochrome formal portrait and new line drawings. Core event details are available through direct links and without JavaScript. The carousel uses native scroll snap and keeps the existing keyboard-friendly photo viewer. Opening the envelope starts a local audio loop. CSS handles motion and respects reduced-motion settings.
 
-This sample uses Alex and Eleanor, The Everly Estate, and November 12, 2026. The countdown stays at zero after that date. Calendar data is derived at build time from offset-aware timestamps and produces a downloadable iCalendar file. The RSVP card links to a real provider when configured. An opt-in demo RSVP previews accept and decline outcomes in memory and clears all fields after preview. It transmits and persists no entries.
+This sample uses Alex and Leidy, Beau Château in Alsip, and June 9, 2028. The countdown stays at zero after that date. Calendar data is derived at build time from offset-aware timestamps and produces a downloadable iCalendar file. The RSVP card links to a real provider when configured. An opt-in demo RSVP previews accept and decline outcomes in memory and clears all fields after preview. It transmits and persists no entries.
 
 ## Initial release notes
 
