@@ -1,6 +1,6 @@
-# Amelia & Oliver · Wedding invitation
+# Alex & Eleanor · Wedding invitation
 
-A sample wedding website with a photographic invitation, story, event details, travel guide, and gallery. Node renders the static site into `dist/`. Guests can read the invitation and use the FAQ with JavaScript disabled.
+A sample black-tie wedding website with an optional replayable animated envelope, a photographic invitation, illustrated timelines, and the guest itinerary. Node renders the static site into `dist/`. Guests can read the invitation and use the FAQ with JavaScript disabled.
 
 ## Develop and verify
 
@@ -29,20 +29,26 @@ Edit [content/wedding.json](content/wedding.json) and rebuild.
 | --- | --- |
 | Names, date, wedding location and greeting | `couple`, `date` (YYYY-MM-DD), `timeZone` (the venue’s IANA zone), `location`, `welcome` |
 | Cover photo | `hero.src`, `hero.alt`, and optional `hero.smallSrc` for mobile |
-| Story, engagement, and story photo | `story.title`, `story.paragraphs`, `story.photo` |
+| Story and engagement | `story.title`, `story.paragraphs`, `story.photo`, and optional `story.timeline` |
 | Venue, arrival, attire, ceremony and reception | `details`, including optional HTTPS `directionsUrl` |
+| Envelope and music | `envelope` and `music` flags. Replace `public/invitation.mp3` with an approved track. |
+| Countdown and calendar | `event.start` and `event.end` as complete ISO timestamps with offsets. Use `event.countdown: false` to hide the countdown or `event: null` to remove both. |
 | Itinerary | `schedule` in chronological order, with times written in the venue’s local time |
 | Gallery | `gallery` in display order, with meaningful alt text |
-| Hotels, airports, rides, and parking | `travel`, with optional HTTPS `url` and `linkLabel` per entry |
+| Hotels, airports, and local guide | `travel`, `airports`, `hotels`, and `localGuide`. Travel groups accept optional HTTPS links. |
+| Reception food and children’s options | `receptionMenu.courses` and `receptionMenu.kids` |
+| Footer portrait | `footerPhoto` |
 | Wedding party and common questions | `party` and `faq` |
 | Registry and contact | `registry.message`, `registry.links` entries with `label` and HTTPS `url`, and `contact.message` and `contact.email` |
-| RSVP | `rsvp.deadline` (YYYY-MM-DD) and `rsvp.providerUrl` |
+| RSVP | `rsvp.deadline` (YYYY-MM-DD), `rsvp.providerUrl`, and optional `rsvp.demo` for sample mode |
 | Type, color and spacing | CSS custom properties in [public/site.css](public/site.css) |
 | Favicon | [public/favicon.svg](public/favicon.svg) |
 
 Place approved photos in [public/images/](public/images/) and use paths such as `images/engagement.webp`. Use WebP or AVIF where practical. Set array sections to `[]` or object sections to `null` to hide them. The navigation follows visible sections. Setting the cover photo to `null` gives the hero a solid background.
 
-Review every sample detail before changing `sample` to `false`. Set an HTTPS `rsvp.providerUrl` to activate the external RSVP link. Sample mode keeps the link inactive. With an empty provider URL, guests see the inactive status and no submission fields. The hosted provider owns submission and storage. Keep guest lists, guest responses, credentials, and private addresses out of this repository.
+Set the calendar offsets for the venue’s local time on the event date. The build writes a UTC iCalendar file. Music starts only if the guest chooses to open with music or enables it later. Guests can open silently, and direct links bypass the envelope. Use **Replay envelope** in the footer to reopen it. The countdown stays at zero once the configured date passes.
+
+Review every sample detail before changing `sample` to `false`. Set an HTTPS `rsvp.providerUrl` to activate the external RSVP link. Sample mode keeps the link inactive. In sample mode, `rsvp.demo` shows a local-only form preview with accept and decline states. It sends and stores no entries and clears the fields after preview. Use fictional details when testing. The hosted provider owns submission and storage. Keep guest lists, guest responses, credentials, and private addresses out of this repository.
 
 ## Publish with GitHub Pages
 

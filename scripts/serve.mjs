@@ -22,6 +22,8 @@ const types = {
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',
   '.woff2': 'font/woff2',
+  '.mp3': 'audio/mpeg',
+  '.ics': 'text/calendar; charset=utf-8',
 };
 
 createServer(async (request, response) => {

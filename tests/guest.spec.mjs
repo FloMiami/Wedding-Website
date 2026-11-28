@@ -4,12 +4,16 @@ import { expect, test } from '@playwright/test';
 
 const content = JSON.parse(await readFile(new URL('../content/wedding.json', import.meta.url), 'utf8'));
 
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('invitation-opened', 'yes'));
+});
+
 const coreSections = {
   story: content.story,
   details: content.details,
   schedule: content.schedule?.length,
   gallery: content.gallery?.length,
-  travel: content.travel?.length,
+  travel: content.travel?.length || content.airports?.length || content.hotels?.length,
   faq: content.faq?.length,
   rsvp: content.rsvp,
 };
@@ -145,7 +149,11 @@ test('FAQ answers open and RSVP shows its configured availability', async ({ pag
   } else {
     await expect(rsvp.getByText(/RSVP is not open yet/i)).toBeVisible();
   }
-  await expect(rsvp.locator('form, input, textarea, select')).toHaveCount(0);
+  if (!content.sample || !content.rsvp.demo) {
+    await expect(rsvp.locator('form, input, textarea, select')).toHaveCount(0);
+  } else {
+    await expect(rsvp.getByText(/nothing is sent or saved/i)).toBeVisible();
+  }
 });
 
 test('automated WCAG checks pass on the page and open gallery', async ({ page }) => {

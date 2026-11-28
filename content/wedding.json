@@ -1,61 +1,220 @@
 {
   "sample": true,
-  "couple": ["Amelia", "Oliver"],
-  "date": "2027-10-16",
+  "couple": [
+    "Alex",
+    "Eleanor"
+  ],
+  "date": "2026-11-12",
   "timeZone": "America/Los_Angeles",
   "location": "Napa Valley, California",
   "welcome": "The best moments are the ones we share. We can’t wait to gather our favorite people for a weekend of good food, good wine, and dancing under the stars.",
   "hero": {
-    "src": "images/hero.webp",
-    "smallSrc": "images/hero-small.webp",
-    "alt": "A couple walks hand in hand through a vineyard at sunset"
+    "src": "images/formal-hero.webp",
+    "smallSrc": "images/formal-hero-small.webp",
+    "alt": "A formally dressed couple toasts with champagne in a dim ballroom"
   },
   "story": {
-    "title": "It started with a wrong turn.",
+    "title": "Our Love Story",
     "paragraphs": [
       "On a road trip through wine country, a missed exit led us to the same little roadside café. One coffee became two, and a chance conversation turned into a ritual of taking the long way home.",
-      "Five years later, on a quiet walk through the vineyards, Oliver asked Amelia to marry him. We’re returning to the place that brought us together, and this time we get to bring you with us."
+      "Five years later, on a quiet walk through the vineyards, Alex asked Eleanor to marry him. We’re returning to the place that brought us together, and this time we get to bring you with us."
     ],
-    "photo": { "src": "images/olive-grove.webp", "alt": "A couple sits together in an olive grove" }
+    "photo": {
+      "src": "images/olive-grove.webp",
+      "alt": "A couple sits together in an olive grove"
+    },
+    "timeline": [
+      {
+        "date": "May 2021",
+        "title": "The first hello",
+        "description": "A chance meeting over coffee in wine country.",
+        "art": "coupe"
+      },
+      {
+        "date": "January 2022",
+        "title": "The long way home",
+        "description": "Our first road trip together made taking the scenic route a tradition.",
+        "art": "case"
+      },
+      {
+        "date": "August 2024",
+        "title": "The promise",
+        "description": "A question under the trees and a very easy yes.",
+        "art": "rings"
+      }
+    ]
   },
   "details": {
-    "venue": "The Olive House",
-    "address": "100 Olive Lane, Napa Valley, California",
-    "ceremony": "Ceremony on the lawn at 4:30 PM. Please arrive by 4:00 PM.",
+    "venue": "The Everly Estate",
+    "address": "2457 Willow Creek Lane, Napa, California 94558",
+    "ceremony": "Ceremony at 6:00 PM. Please arrive at 5:15 PM.",
     "reception": "Cocktails on the terrace, followed by dinner and dancing.",
-    "dressCode": "Garden formal. The ceremony is on grass, so block heels and flats are welcome.",
-    "directionsUrl": ""
+    "dressCode": "Black tie. We invite guests to wear a tuxedo or an evening gown. The ceremony is outdoors, so block heels and dress shoes are welcome.",
+    "directionsUrl": "https://www.google.com/maps/search/?api=1&query=2457%20Willow%20Creek%20Lane%2C%20Napa%2C%20California%2094558"
   },
   "schedule": [
-    { "time": "4:00 PM", "title": "Guest arrival", "description": "Find a seat on the lawn and say hello before the ceremony." },
-    { "time": "4:30 PM", "title": "The ceremony", "description": "Join us among the olive trees as we exchange vows." },
-    { "time": "5:00 PM", "title": "Cocktail hour", "description": "Drinks and small bites on the terrace." },
-    { "time": "6:30 PM", "title": "Dinner & dancing", "description": "Dinner, toasts, and a night on the dance floor." }
+    {
+      "time": "5:15 PM",
+      "title": "Guest arrival",
+      "description": "Find a seat on the lawn and say hello before the ceremony.",
+      "art": "letter"
+    },
+    {
+      "time": "6:00 PM",
+      "title": "The ceremony",
+      "description": "Join us among the olive trees as we exchange vows.",
+      "art": "rings"
+    },
+    {
+      "time": "6:30 PM",
+      "title": "Cocktail hour",
+      "description": "Drinks and small bites on the terrace.",
+      "art": "coupe"
+    },
+    {
+      "time": "7:30 PM",
+      "title": "Dinner & dancing",
+      "description": "Dinner, toasts, and a night on the dance floor.",
+      "art": "disco"
+    },
+    {
+      "time": "10:30 PM",
+      "title": "Send-off",
+      "description": "Join us for a farewell outside the estate.",
+      "art": "car"
+    }
   ],
   "gallery": [
-    { "src": "images/hands.webp", "alt": "The couple holds hands in golden grass" },
-    { "src": "images/villa.webp", "alt": "A vineyard villa framed by cypress trees" },
-    { "src": "images/bouquet.webp", "alt": "White calla lilies rest on pale linen" }
+    {
+      "src": "images/hands.webp",
+      "alt": "The couple holds hands in golden grass"
+    },
+    {
+      "src": "images/villa.webp",
+      "alt": "A vineyard villa framed by cypress trees"
+    },
+    {
+      "src": "images/bouquet.webp",
+      "alt": "White calla lilies rest on pale linen"
+    }
   ],
   "travel": [
-    { "title": "Getting here", "description": "Oakland and San Francisco are the closest major airports. Plan for about 90 minutes by car, with extra time for Bay Area traffic.", "url": "" },
-    { "title": "Where to stay", "description": "Downtown Napa has hotels and guesthouses within walking distance of restaurants. Room block details will appear here closer to the wedding.", "url": "" },
-    { "title": "On the day", "description": "On-site parking is available. If you plan to use a rideshare, schedule your return trip ahead of time.", "url": "" }
+    {
+      "title": "Plan your trip",
+      "description": "Renting a car makes it easier to explore. Drive times vary with Bay Area traffic. Hotel room block details will be shared with the formal invitation."
+    }
   ],
   "party": [
-    { "name": "Sophie", "role": "Maid of honor" },
-    { "name": "James", "role": "Best man" }
+    {
+      "name": "Sophie",
+      "role": "Maid of honor"
+    },
+    {
+      "name": "James",
+      "role": "Best man"
+    }
   ],
   "faq": [
-    { "question": "What should I wear?", "answer": "Garden formal. The ceremony is on grass, so block heels and flats are welcome. Bring a light layer for the evening." },
-    { "question": "When should I arrive?", "answer": "Please arrive by 4:00 PM so you can find a seat before the 4:30 PM ceremony." },
-    { "question": "Is there parking at the venue?", "answer": "Yes, complimentary parking is available on site." },
-    { "question": "Can I bring children or a plus-one?", "answer": "Please refer to the names on your invitation. The celebration is planned for the guests listed there." }
+    {
+      "question": "What should I wear?",
+      "answer": "Black tie. We invite guests to wear a tuxedo or an evening gown. The ceremony is outdoors, so block heels and dress shoes are welcome."
+    },
+    {
+      "question": "When should I arrive?",
+      "answer": "Please arrive at 5:15 PM ahead of the 6:00 PM ceremony."
+    },
+    {
+      "question": "Is there parking at the venue?",
+      "answer": "Yes, complimentary parking is available on site."
+    },
+    {
+      "question": "Can I bring children or a plus-one?",
+      "answer": "Please refer to the names on your invitation. The celebration is planned for the guests listed there."
+    }
   ],
   "registry": {
-    "message": "Sharing the day with you is the best gift. If you’d like to give something, registry links will be added here.",
+    "message": "Sharing the day with you is the best gift. Thank you for celebrating with us.",
     "links": []
   },
-  "rsvp": { "deadline": "2027-09-18", "providerUrl": "" },
-  "contact": { "message": "Contact details will be shared with your invitation.", "email": "" }
+  "rsvp": {
+    "deadline": "2026-10-22",
+    "providerUrl": "",
+    "demo": true
+  },
+  "contact": {
+    "message": "Contact details will be shared with your invitation.",
+    "email": ""
+  },
+  "envelope": true,
+  "music": true,
+  "event": {
+    "start": "2026-11-12T17:15:00-08:00",
+    "end": "2026-11-13T02:30:00-08:00",
+    "countdown": true
+  },
+  "localGuide": [
+    {
+      "title": "Getting around",
+      "description": "Arrange a rideshare or private transfer ahead of time, especially for the return trip.",
+      "art": "car"
+    },
+    {
+      "title": "A day in wine country",
+      "description": "Make a weekend of it with a vineyard tasting or dinner in downtown Napa.",
+      "art": "estate"
+    }
+  ],
+  "receptionMenu": {
+    "courses": [
+      {
+        "title": "Filet mignon",
+        "description": "Garlic mashed potatoes and seasonal vegetables."
+      },
+      {
+        "title": "Herb-roasted chicken",
+        "description": "Parmesan risotto and green beans."
+      },
+      {
+        "title": "Harvest salad",
+        "description": "Baby greens, goat cheese, pears, and balsamic vinaigrette."
+      }
+    ],
+    "kids": [
+      "Pasta",
+      "Chicken tenders",
+      "Cheeseburger"
+    ]
+  },
+  "footerPhoto": {
+    "src": "images/elevator-portrait.webp",
+    "alt": "The couple kisses in the doorway of a wrought-iron elevator"
+  },
+  "airports": [
+    {
+      "name": "Sonoma County (STS)",
+      "note": "About 55 minutes by car."
+    },
+    {
+      "name": "San Francisco (SFO)",
+      "note": "About 90 minutes by car."
+    },
+    {
+      "name": "Oakland (OAK)",
+      "note": "About 75 minutes by car."
+    }
+  ],
+  "hotels": [
+    {
+      "name": "Downtown Napa",
+      "note": "Look for a walkable stay near restaurants and the riverfront."
+    },
+    {
+      "name": "Yountville",
+      "note": "A quieter option near tasting rooms and restaurants."
+    },
+    {
+      "name": "South Napa",
+      "note": "A convenient base for guests arriving from the Bay Area."
+    }
+  ]
 }

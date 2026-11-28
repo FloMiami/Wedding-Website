@@ -91,7 +91,7 @@ test('the build rejects missing photographs and invalid external links', async (
 });
 
 async function openMobileFixture(page, overrides) {
-  const html = await buildFixture(overrides);
+  const html = await buildFixture({ envelope: false, ...overrides });
   await page.route(url => url.searchParams.get('fixture') === 'content', route =>
     route.fulfill({ contentType: 'text/html', body: html }),
   );
@@ -121,6 +121,8 @@ test('a minimal invitation leaves no empty mobile menu', async ({ page }) => {
     schedule: [],
     gallery: [],
     travel: [],
+    airports: [],
+    hotels: [],
     party: [],
     faq: [],
     registry: null,
