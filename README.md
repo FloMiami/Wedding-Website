@@ -31,7 +31,7 @@ Edit [content/wedding.json](content/wedding.json) and rebuild.
 | Cover photo | `hero.src`, `hero.alt`, and optional `hero.smallSrc` for mobile |
 | Story and engagement | `story.title`, `story.paragraphs`, `story.photo`, and optional `story.timeline` |
 | Venue, arrival, attire, ceremony and reception | `details`, including optional HTTPS `directionsUrl` |
-| Envelope and music | `envelope` and `music` flags. Replace `public/invitation.mp3` with an approved track. Replace `public/images/IMG_2565.jpeg` to change the bow. |
+| Envelope and music | `envelope` and `music` flags. Replace `public/invitation.mp3` with an approved track. Opening art uses `public/images/ornaments/envelope-closed.webp` and `wax-seal-al.webp`; tulle/lace textures are `envelope-tulle.webp` and `lace-border.webp`. |
 | Countdown and calendar | `event.start` and `event.end` as complete ISO timestamps with offsets. Use `event.countdown: false` to hide the countdown or `event: null` to remove both. |
 | Itinerary | `schedule` in chronological order, with times written in the venue’s local time |
 | Gallery | `gallery` in display order, with meaningful alt text |
