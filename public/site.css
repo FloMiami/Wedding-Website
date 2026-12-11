@@ -40,9 +40,11 @@
   --sans: "DM Sans", system-ui, sans-serif;
   --wrap: 64rem;
   --section-space: clamp(4.2rem, 8vw, 8rem);
-  --lace-ivory: url("images/ornaments/met-lace-ivory.webp");
-  --lace-burgundy: url("images/ornaments/met-lace-burgundy.webp");
-  --lace-photo: url("images/ornaments/met-lace-photo.webp");
+  --lace-ivory: url("images/ornaments/lace-border.webp");
+  --lace-burgundy: url("images/ornaments/lace-border.webp");
+  --lace-photo: url("images/ornaments/lace-border.webp");
+  --lace-border: url("images/ornaments/lace-border.webp");
+  --envelope-tulle: url("images/ornaments/envelope-tulle.webp");
   --paper-grain: radial-gradient(ellipse at 18% 12%, #9b796612 0, transparent 55%),
     radial-gradient(ellipse at 82% 78%, #6e2c3b08 0, transparent 50%),
     repeating-linear-gradient(118deg, #6d4b3508 0 1px, transparent 1px 5px);
@@ -313,7 +315,8 @@ dialog::backdrop { background: #13120fdf; }
   .guide-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .opening, .opening .gate-seal, .invitation-revealed .hero-content > *,
+  .opening, .opening .gate-seal, .opening .gate-envelope,
+  .invitation-revealed .hero-content > *,
   .invitation-revealed .hero > picture img, [data-reveal].in-view { animation: none; }
   .opening .gate-flap, .opening .gate-fold { transform: none; }
 }
@@ -410,7 +413,7 @@ dialog::backdrop { background: #13120fdf; }
 .registry-preview { margin-top: 1rem; }
 .registry-preview summary { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
-  .opening .gate-seal, .opening .gate-seal-wrap { animation: none; }
+  .opening .gate-seal, .opening .gate-seal-wrap, .opening .gate-envelope { animation: none; }
   .gate-open:hover .gate-seal, .gate-open:active .gate-seal,
   .gate-open:hover .gate-seal-wrap, .gate-open:active .gate-seal-wrap,
   .opening .gate-flap, .opening .gate-fold { transform: none; }
@@ -427,57 +430,65 @@ dialog::backdrop { background: #13120fdf; }
 
 .travel-venue { margin-top: 2.4rem; text-align: center; }
 
-/* Heirloom stationery craft — Met lace, FreeSVG ribbon, original drawings */
+/* Heirloom stationery craft — production photo envelope, FreeSVG ribbon, original drawings */
 body.stationery-site {
   background-color: var(--paper);
   background-image: var(--paper-grain);
 }
-#invitation-gate, #invitation-gate::backdrop { background-color: #efe4d6; }
-.gate-lace-wash {
+#invitation-gate, #invitation-gate::backdrop { background-color: #f4eee6; }
+.stationery-site .gate-open { mix-blend-mode: normal; color: var(--ink); }
+.gate-paper {
+  display: grid;
+  place-items: center;
+  background: #f4eee6;
+}
+.gate-envelope {
   position: absolute; inset: 0;
-  background: var(--lace-photo) center top / min(100%, 46rem) auto no-repeat;
-  opacity: .18; mix-blend-mode: multiply; pointer-events: none;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center 42%;
+  pointer-events: none;
+  user-select: none;
 }
-.flap-ink {
-  background-image: var(--lace-burgundy), var(--paper-grain), linear-gradient(145deg, #fffcf5, #e4d4c2);
-  background-size: 220px 56px, auto, auto;
-  background-repeat: repeat-x, repeat, no-repeat;
-  background-position: center 12%, 0 0, 0 0;
-  background-blend-mode: multiply, normal, normal;
-}
-.flap-lace {
-  position: absolute; inset: auto 0 8% 0; height: 52px; pointer-events: none;
-  background: var(--lace-burgundy) center / 200px 52px repeat-x;
-  opacity: .55; mix-blend-mode: multiply;
-  clip-path: polygon(0 40%, 50% 100%, 100% 40%, 100% 100%, 0 100%);
-}
-.gate-fold {
-  background-image: var(--paper-grain), linear-gradient(34deg, #d7c5b2, #faf4ec 52%, #e6d7c6);
-}
-.gate-flap::after {
-  background: #fffdf8;
-  filter: drop-shadow(0 2px 2px #7a655336);
-}
+.gate-flap[hidden], .gate-fold[hidden] { display: none !important; }
 .gate-monogram {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
   color: var(--wine-deep);
   font-family: var(--script);
   font-style: normal;
-  font-size: clamp(4.2rem, 14vw, 7.2rem);
-  letter-spacing: .02em;
-  text-shadow: 1px 1px #fffaf5, -1px -1px #d1c4b3;
+  top: auto; left: auto; translate: none;
+  text-shadow: none;
+  pointer-events: none;
 }
 .gate-seal-wrap {
-  position: absolute; top: 56%; left: 50%; translate: -50% -30%;
-  width: min(11.5rem, 46vw, 34svh); aspect-ratio: 1;
-  filter: drop-shadow(0 10px 18px #4f1f2c55);
+  position: absolute; top: 50%; left: 50%; translate: -50% -50%;
+  width: min(11rem, 48vw, 32svh); aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 14px 30px #3d2a1f55, 0 2px 6px #3d2a1f33;
+  background: #f3ebe0;
+  transition: transform .28s cubic-bezier(.2,1.6,.45,1), box-shadow .28s ease;
 }
 .gate-seal {
-  position: static; translate: none; width: 100%;
+  position: static; translate: none; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
   mix-blend-mode: normal; filter: none;
+  border-radius: 50%;
 }
-.gate-open:hover .gate-seal-wrap { transform: translateY(-5px) rotate(-1deg); }
+.gate-open:hover .gate-seal-wrap {
+  transform: translateY(-5px) rotate(-1deg);
+  box-shadow: 0 16px 32px #3d2a1f55, 0 3px 8px #3d2a1f33;
+}
 .gate-open:active .gate-seal-wrap { transform: scale(.97); }
 .opening .gate-seal-wrap { animation: bow-release .48s both; }
+.opening .gate-envelope { animation: envelope-lift .76s both; }
+@keyframes envelope-lift {
+  40% { opacity: 1; filter: brightness(1.04); }
+  to { opacity: 0; scale: 1.04; filter: brightness(1.08); }
+}
 
 .hero::before {
   content: ""; position: absolute; inset: clamp(.7rem, 3vw, 2rem);
@@ -485,9 +496,18 @@ body.stationery-site {
   outline: 1px solid #fffaf53b; outline-offset: 5px; z-index: 1;
 }
 .hero-ornament {
-  position: absolute; inset: 0 0 auto; height: 64px; z-index: 1; pointer-events: none;
-  background: var(--lace-ivory) center top / 180px 56px repeat-x;
-  opacity: .35; mix-blend-mode: soft-light;
+  position: absolute; inset: 0 0 auto; height: min(48%, 22rem); z-index: 1; pointer-events: none;
+  background: var(--envelope-tulle) center 32% / cover no-repeat;
+  opacity: .34; mix-blend-mode: soft-light;
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent);
+  mask-image: linear-gradient(180deg, #000 45%, transparent);
+}
+.hero-ornament::after {
+  content: ""; position: absolute; left: 50%; bottom: .4rem; translate: -50% 0;
+  width: min(100%, 28rem); height: 4.5rem;
+  background: var(--lace-border) center top / contain no-repeat;
+  opacity: .7; mix-blend-mode: normal;
+  pointer-events: none;
 }
 .hero-content { position: relative; z-index: 1; }
 .calligraphy-names {
@@ -535,12 +555,14 @@ body.stationery-site {
   padding-block: calc(var(--section-space) + 1.8rem);
 }
 .burgundy-lace::before, .burgundy-lace::after {
-  content: ""; position: absolute; left: 0; right: 0; height: 58px;
-  background: var(--lace-ivory) center / 200px 58px repeat-x;
-  pointer-events: none; opacity: .82; z-index: 0;
+  content: ""; position: absolute; left: 50%; width: min(100%, 42rem);
+  translate: -50% 0; height: 74px;
+  background: var(--lace-border) center top / min(100%, 36rem) auto no-repeat;
+  pointer-events: none; opacity: .94; z-index: 0;
+  filter: drop-shadow(0 1px 0 #4f1f2c22);
 }
-.burgundy-lace::before { top: 0; }
-.burgundy-lace::after { bottom: 0; transform: rotate(180deg); }
+.burgundy-lace::before { top: .35rem; }
+.burgundy-lace::after { bottom: .35rem; transform: rotate(180deg); }
 .burgundy-lace > .wrap { position: relative; z-index: 1; }
 .burgundy-lace .section-note,
 .burgundy-lace .travel-group p,
@@ -597,8 +619,8 @@ body.stationery-site {
   box-shadow: inset 0 0 0 10px #f3ebe0aa;
   border-radius: inherit;
   pointer-events: none;
-  background: var(--lace-burgundy) center bottom / 140% auto no-repeat;
-  opacity: .28; mix-blend-mode: multiply;
+  background: var(--lace-border) center bottom / 140% auto no-repeat;
+  opacity: .32; mix-blend-mode: multiply;
   filter: none;
 }
 .heart-frame figcaption {
@@ -635,9 +657,21 @@ body.stationery-site {
 @media (max-width: 24rem) {
   .lace-panel { width: calc(100% - 1.2rem); }
   .countdown-grid span { letter-spacing: .04em; }
-  .gate-seal-wrap { width: min(9.8rem, 52vw); }
+  .gate-seal-wrap { width: min(9.4rem, 52vw); }
 }
 @media (max-width: 46rem) {
   .paper-card { padding-inline: 1.1rem; }
   .stationery-art { width: min(12rem, 78vw); }
+  .gate-envelope { object-fit: cover; object-position: center 42%; }
+  .gate-seal-wrap { width: min(10.2rem, 50vw); }
+  .burgundy-lace::before, .burgundy-lace::after {
+    height: 62px;
+    background-size: min(100%, 28rem) auto;
+  }
+  .hero-ornament { opacity: .3; height: min(44%, 16rem); }
+}
+@media (min-width: 46.001rem) {
+  .gallery-grid a { flex: 0 0 36%; }
+  .gate-envelope { object-fit: contain; object-position: center; }
+  .gate-seal-wrap { width: min(11.5rem, 24vw); }
 }

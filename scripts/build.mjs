@@ -100,21 +100,29 @@ const venueTime = schedule?.length ? new Intl.DateTimeFormat('en-US', {
 const email = contact?.email || '';
 if (email && !/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email)) throw new Error('Invalid contact email');
 
-const seal = { src: 'images/ornaments/wax-seal.webp' };
+const seal = { src: 'images/ornaments/wax-seal-al.webp' };
+const envelopeClosed = { src: 'images/ornaments/envelope-closed.webp' };
+const envelopeTulle = { src: 'images/ornaments/envelope-tulle.webp' };
+const laceBorder = { src: 'images/ornaments/lace-border.webp' };
 const bowKeep = { src: 'images/IMG_2565.jpeg' };
 const ornamentPhotos = [
+  envelopeClosed,
+  envelopeTulle,
+  laceBorder,
+  seal,
+  { src: 'images/ornaments/ribbon-divider.webp' },
+  { src: 'images/ornaments/floral-divider.webp' },
   { src: 'images/ornaments/met-lace-ivory.webp' },
   { src: 'images/ornaments/met-lace-burgundy.webp' },
   { src: 'images/ornaments/met-lace-photo.webp' },
-  { src: 'images/ornaments/ribbon-divider.webp' },
-  { src: 'images/ornaments/floral-divider.webp' },
-  seal,
+  { src: 'images/ornaments/wax-seal.webp' },
 ];
 const heroSmall = content.hero?.smallSrc ? { src: content.hero.smallSrc } : null;
 const photos = [
   content.envelope ? seal : null,
+  content.envelope ? envelopeClosed : null,
   bowKeep,
-  ...ornamentPhotos.filter(photo => photo.src !== seal.src),
+  ...ornamentPhotos.filter(photo => photo.src !== seal.src && photo.src !== envelopeClosed.src),
   content.hero, heroSmall, story?.photo, content.footerPhoto, ...(gallery ?? []),
 ].filter(Boolean);
 await Promise.all(photos.map(async photo => {
@@ -147,14 +155,14 @@ const html = `<!doctype html>
 <body class="stationery-site">
 ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" data-event-date="${e(content.date)}">
   <div class="gate-paper" aria-hidden="true" data-parallax="lace">
-    <div class="gate-lace-wash"></div>
-    <div class="gate-flap"><div class="flap-ink"></div><div class="flap-lace"></div></div>
-    <div class="gate-fold"></div>
+    <img class="gate-envelope" src="${imagePath(envelopeClosed)}" alt="" decoding="async" fetchpriority="high">
+    <div class="gate-flap" hidden></div>
+    <div class="gate-fold" hidden></div>
   </div>
   <p id="gate-title" class="gate-monogram" tabindex="-1" autofocus>${initials}</p>
   <button class="gate-open" type="button" aria-label="${content.music ? 'Open invitation and play music' : 'Open invitation'}">
-    <span class="gate-seal-wrap" data-initials="${firstLetters.join('')}">
-      <img class="gate-seal" src="${imagePath(seal)}" alt="">
+    <span class="gate-seal-wrap">
+      <img class="gate-seal" src="${imagePath(seal)}" alt="" decoding="async">
     </span>
   </button>
 </dialog>` : ''}

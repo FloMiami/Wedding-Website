@@ -15,7 +15,8 @@ test('the full phone envelope opens on tap, starts full-volume music, and can be
   await expect(gate).toHaveText(content.couple.map(name => [...name][0]).join(' & '));
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await expect.poll(() => page.locator('body').evaluate(el => getComputedStyle(el).overflow)).toBe('hidden');
-  await expect.poll(() => gate.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await expect.poll(() => gate.locator('img.gate-envelope').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await expect.poll(() => gate.locator('img.gate-seal').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
   await activation.click({ position: { x: 10, y: 10 } });
   await expect(gate).toBeHidden();
   await expect(page.locator('main')).toBeFocused();
