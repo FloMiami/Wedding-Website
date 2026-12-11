@@ -813,3 +813,7 @@ body.stationery-site {
 /* Personalized calligraphic monograms on cover and seal. */
 .gate-cover-emblem { font:400 2rem/1 var(--script); }
 .gate-seal-wrap::after { content:"AL"; font:400 clamp(2.8rem,13vw,4.6rem)/1 var(--script); }
+
+/* Continuous paper pocket: eliminate the exposed side wedges. */
+.gate-flap-lower { background:var(--paper-grain),linear-gradient(145deg,#f8f5ee,#e9e1d5); clip-path:none; }
+.gate-flap-lower::after { display:none; }
