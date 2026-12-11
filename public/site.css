@@ -768,3 +768,19 @@ body.stationery-site {
 }
 @keyframes classic-flip { from { transform:rotateX(0); } to { transform:rotateX(180deg); } }
 @keyframes classic-unseal { to { opacity:0; transform:scale(.9); } }
+
+/* Fine paper folds and embroidered lace closure. */
+.gate-art { background: var(--paper-grain), linear-gradient(145deg,#e9e0d5,#fffdf9 48%,#cfc0af); border-color:#c7b9a9; box-shadow:0 2px 3px #55453625,0 20px 40px #55453630,0 42px 65px #55453612; }
+.gate-flap-lower { clip-path:none; background:linear-gradient(34deg,#e0d4c5 0%,#fffdf8 49.5%,#bfb0a0 50%,transparent 50.5%) left/50% 100% no-repeat,linear-gradient(-34deg,#ded2c4 0%,#fffdf8 49.5%,#bfb0a0 50%,transparent 50.5%) right/50% 100% no-repeat; }
+.gate-flap-lower::after { background:var(--paper-grain),linear-gradient(165deg,#fffdf8,#e8ded1); clip-path:polygon(0 100%,50% 34%,100% 100%); border-bottom:1px solid #c5b6a5; }
+.gate-flap-upper { filter:drop-shadow(0 3px 3px #58453645); }
+.gate-flap-upper::after { background:var(--paper-grain),linear-gradient(155deg,#fffefa 12%,#f5eee5 48%,#d9c9b9); }
+.gate-flap-upper img { display:block; z-index:1; inset:0; width:100%; height:100%; object-fit:fill; content:var(--lace-border); clip-path:polygon(0 0,100% 0,50% 100%); opacity:.85; }
+.gate-flap-upper img { mask-image:linear-gradient(180deg,#000 0 28%,transparent 75%); }
+.gate-seal-wrap { top:53%; width:min(9rem,37vw); aspect-ratio:2.1; border-radius:0; mask-image:none; -webkit-mask-image:none; filter:drop-shadow(0 3px 3px #55453655); }
+.gate-seal { display:none; }
+.gate-seal-wrap::before,.gate-seal-wrap::after { content:""; position:absolute; inset:0; background:var(--lace-border) center/100% 100% no-repeat,#f6efe5; }
+.gate-seal-wrap::before { clip-path:polygon(0 8%,12% 0,48% 36%,52% 36%,88% 0,100% 8%,96% 53%,84% 61%,54% 48%,46% 48%,16% 61%,4% 53%); }
+.gate-seal-wrap::after { clip-path:polygon(45% 37%,55% 37%,77% 100%,60% 85%,51% 54%,40% 85%,23% 100%); }
+.gate-open::after { content:"Tap to open"; position:absolute; top:calc(50% + min(32vw,10rem) + 2rem); left:0; right:0; font: .7rem var(--sans); letter-spacing:.22em; text-transform:uppercase; color:#76685d; }
+.opening .gate-open::after { opacity:0; }
