@@ -885,3 +885,11 @@ body.stationery-site {--gold-satin:linear-gradient(135deg,#d5ad48 0%,#f3d77f 15%
 body.stationery-site main > section:not(.hero),body.stationery-site .header,body.stationery-site footer {background:var(--gold-satin) !important;color:#49391d;}
 body.stationery-site main > section:not(.hero) > .wrap {background-color:transparent;}
 body.stationery-site .invitation-card {background:#fff8e2 !important;}
+
+/* Restrained buttercream satin with champagne accents. */
+:root {--paper:#faf6eb;--cream:#fffaf0;--pearl:#f6edce;--ink:#453d30;--wine:#856b38;--wine-deep:#6d552b;--line:#cbb68180;--pearl-satin:linear-gradient(128deg,#f4e7bc,#fffdf5 29%,#f7efd8 48%,#fffaf0 72%,#f1e3b8);}
+body.stationery-site {--gold-satin:var(--pearl-satin);background:#faf6eb;}
+body.stationery-site main > section:not(.hero) {background:linear-gradient(145deg,#fffdf7,#faf5e7) !important;color:var(--ink);}
+body.stationery-site main > section.burgundy-lace,body.stationery-site main > section.countdown {background:var(--pearl-satin) !important;}
+body.stationery-site .header,body.stationery-site footer {background:var(--pearl-satin) !important;}
+body.stationery-site .invitation-card {background:#fffdf7 !important;border-color:#d7c69d;}
