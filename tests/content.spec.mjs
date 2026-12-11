@@ -26,7 +26,7 @@ async function buildFixture(overrides) {
 test('custom copy is escaped and unavailable optional sections are omitted', async ({ page }) => {
   const html = await buildFixture({
     couple: ['Ren & Co.', 'Alex'],
-    welcome: 'A toast to <em>all</em> of you.',
+    details: { ...source.details, ceremonyVenue: 'A toast to <em>all</em> of you.' },
     party: [],
     registry: null,
     contact: null,
@@ -37,7 +37,9 @@ test('custom copy is escaped and unavailable optional sections are omitted', asy
     return {
       title: document.querySelector('h1')?.textContent,
       copy: document.querySelector('main')?.textContent,
-      welcomeElement: document.querySelector('main em')?.textContent,
+      injectedElement: document.querySelector('#details em')?.textContent,
+      welcomePresent: Boolean(document.getElementById('welcome')),
+      detailsBeforeGallery: Boolean(document.querySelector('#details')?.compareDocumentPosition(document.querySelector('#gallery')) & 4),
       hiddenSections: ['party', 'registry', 'contact'].filter(id => document.getElementById(id)),
       inactiveRsvp: document.querySelector('#rsvp')?.textContent,
     };
@@ -45,7 +47,9 @@ test('custom copy is escaped and unavailable optional sections are omitted', asy
   expect(site.title).toContain('Ren & Co.');
   expect(site.title).toContain('Alex');
   expect(site.copy).toContain('A toast to <em>all</em> of you.');
-  expect(site.welcomeElement).not.toBe('all');
+  expect(site.injectedElement).not.toBe('all');
+  expect(site.welcomePresent).toBe(false);
+  expect(site.detailsBeforeGallery).toBe(true);
   expect(site.hiddenSections).toEqual([]);
   expect(site.inactiveRsvp).toMatch(/RSVP is not open yet/i);
 });
