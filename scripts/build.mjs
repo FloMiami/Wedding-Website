@@ -263,7 +263,6 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
   ${details ? section('travel', 'Directions', `
     <div class="travel-venue"><h3>${e(details.ceremonyVenue)}</h3><p>${e(details.ceremonyAddress)}</p>${external(details.ceremonyDirectionsUrl, 'Directions to the ceremony')}</div>
     <div class="travel-venue"><h3>${e(details.venue)}</h3><p>${e(details.address)}</p>${external(details.directionsUrl, 'Directions to the reception')}</div>`, 'travel burgundy-lace', 'For our guests') : ''}
-  ${localGuide?.length ? section('guide', 'While you’re here', `<div class="guide-grid">${localGuide.map(item => `<article class="dark-card">${engraving(item.art)}<h3>${e(item.title)}</h3><p>${e(item.description)}</p></article>`).join('')}</div>`, 'guide', 'The local guide') : ''}
   ${receptionMenu?.courses?.length ? section('food-menu', 'Food menu', `
     ${stationery('banquet', 'stationery-art banquet-art')}
     <div class="invitation-card" data-reveal><ul class="food-list">${receptionMenu.courses.map(item => `<li>${engraving('plate')}<div><h3>${e(item.title)}</h3><p>${e(item.description)}</p></div></li>`).join('')}</ul>
