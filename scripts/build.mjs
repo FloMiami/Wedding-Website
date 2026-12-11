@@ -273,12 +273,9 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
     </div>`, 'details', 'Celebrate with us') : ''}
   ${details?.dressCode ? section('attire', 'Dress code', `
     <div class="invitation-card" data-reveal>${ornaments('tux', 'bow', 'gown')}${pearlDivider()}<p class="eyebrow">Black tie / Formal</p><p>${e(details.dressCode)}</p></div>`, 'attire') : ''}
-  ${travel?.length || content.airports?.length || content.hotels?.length ? section('travel', 'Travel &amp; accommodations', `
-    ${stationery('coach', 'stationery-art coach-art')}
-    <div class="travel-grid">${(travel ?? []).map(item => `<div>${engraving(item.art)}<h3>${e(item.title)}</h3><p>${e(item.description)}</p>${external(item.url, item.linkLabel ?? 'More information')}</div>`).join('')}</div>
-    ${travelGroup('Airports', content.airports, 'plane')}
-    ${travelGroup('Where to stay', content.hotels, 'estate')}
-    ${details ? `<div class="travel-venue"><h3>${e(details.venue)}</h3><p>${e(details.address)}</p>${external(details.directionsUrl, 'Directions to the venue')}</div>` : ''}`, 'travel burgundy-lace', 'For our guests') : ''}
+  ${details ? section('travel', 'Directions', `
+    <div class="travel-venue"><h3>${e(details.ceremonyVenue)}</h3><p>${e(details.ceremonyAddress)}</p>${external(details.ceremonyDirectionsUrl, 'Directions to the ceremony')}</div>
+    <div class="travel-venue"><h3>${e(details.venue)}</h3><p>${e(details.address)}</p>${external(details.directionsUrl, 'Directions to the reception')}</div>`, 'travel burgundy-lace', 'For our guests') : ''}
   ${localGuide?.length ? section('guide', 'While you’re here', `<div class="guide-grid">${localGuide.map(item => `<article class="dark-card">${engraving(item.art)}<h3>${e(item.title)}</h3><p>${e(item.description)}</p></article>`).join('')}</div>`, 'guide', 'The local guide') : ''}
   ${receptionMenu?.courses?.length ? section('food-menu', 'Food menu', `
     ${stationery('banquet', 'stationery-art banquet-art')}
