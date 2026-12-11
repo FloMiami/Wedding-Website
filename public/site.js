@@ -85,8 +85,12 @@ const replay = document.querySelector('.replay-gate');
 if (gate?.showModal) {
   const root = document.documentElement;
   let revealTimer;
+  const video = gate.querySelector('.canva-video');
+  video?.addEventListener('ended', () => { if (gate.open) gate.close(); });
+  video?.addEventListener('error', () => { if (gate.classList.contains('opening')) gate.close(); });
   const openMs = Number(gate.dataset.openMs) || 4200;
   function showEnvelope() {
+    if (video) { video.pause(); try { video.currentTime = 0; } catch {} }
     clearTimeout(revealTimer);
     gate.classList.remove('opening');
     root.classList.remove('invitation-revealed');
@@ -117,9 +121,13 @@ if (gate?.showModal) {
       return;
     }
     gate.classList.add('opening');
-    revealTimer = setTimeout(() => gate.close(), openMs);
+    if (video) {
+      video.play().catch(() => gate.close());
+      revealTimer = setTimeout(() => gate.close(), 30000);
+    } else revealTimer = setTimeout(() => gate.close(), openMs);
   });
   gate.addEventListener('close', () => {
+    video?.pause();
     clearTimeout(revealTimer);
     gate.classList.remove('opening');
     root.classList.remove('gate-locked');
