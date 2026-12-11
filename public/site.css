@@ -809,3 +809,7 @@ body.stationery-site {
 .gate-seal-wrap::before { inset:12%; clip-path:none; border-radius:48%; border:2px solid #d8cbb9; background:none; }
 .gate-seal-wrap::after { content:"❧"; inset:0; display:grid; place-items:center; clip-path:none; background:none; font:clamp(3rem,15vw,5rem) var(--serif); color:#e1d4c1; text-shadow:1px 1px #fff,-1px -1px #b9aa96; }
 .opening .gate-cover-copy { animation:classic-unseal .25s ease both; }
+
+/* Personalized calligraphic monograms on cover and seal. */
+.gate-cover-emblem { font:400 2rem/1 var(--script); }
+.gate-seal-wrap::after { content:"AL"; font:400 clamp(2.8rem,13vw,4.6rem)/1 var(--script); }
