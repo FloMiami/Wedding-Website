@@ -168,7 +168,7 @@ const html = `<!doctype html>
 <meta name="theme-color" content="#f3ebe0">
 <title>${couple} | Wedding</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=20261211-lace">
 <script src="site.js" defer></script>
 </head>
 <body class="stationery-site">
