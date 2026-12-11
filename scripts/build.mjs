@@ -247,7 +247,6 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
         <div class="dialog-controls"><button type="button" data-step="-1">← Previous</button><button type="button" data-step="1">Next →</button></div>
       </div>
     </dialog>`, 'gallery', 'A few favorite moments') : ''}
-  ${countdown}
   ${story ? `<section class="story wrap${story.photo ? '' : ' story-text'}" id="story" aria-labelledby="story-heading">
     <div class="story-copy">
       ${ornaments('swan', 'coupe', 'swan')}
@@ -258,6 +257,7 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
     ${story.photo ? `<figure class="story-photo">${image(story.photo)}</figure>` : ''}
     ${story.timeline?.length ? timeline(story.timeline, 'date') : ''}
   </section>` : ''}
+  ${countdown}
   ${schedule?.length ? section('schedule', 'Our special day', `
     ${stationery('banquet', 'stationery-art banquet-art')}
     ${pearlDivider()}
