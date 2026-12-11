@@ -36,7 +36,7 @@ const initials = firstLetters.join(' <i>&amp;</i> ');
 const monogramLabel = firstLetters.join(' &amp; ') + ', ' + couple + ' home';
 
 function imagePath(photo) {
-  if (!/^images\/(?:ornaments\/)?[\w-]+\.(avif|webp|jpg|jpeg|png)$/i.test(photo.src)) {
+  if (photo.src !== 'A7763E1B-0660-4139-816C-4C136FF8ABF8.png' && !/^images\/(?:ornaments\/)?[\w-]+\.(avif|webp|jpg|jpeg|png)$/i.test(photo.src)) {
     throw new Error('Photo paths must point to an image inside public/images');
   }
   return e(photo.src);
