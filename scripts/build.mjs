@@ -154,7 +154,7 @@ await Promise.all(photos.map(async photo => {
 
 const links = [
   [story, '#story', 'Our Story'], [details, '#details', 'The Wedding'],
-  [!details && schedule?.length, '#schedule', 'Schedule'],
+
   [gallery?.length, '#gallery', 'Gallery'], [travel?.length || content.airports?.length || content.hotels?.length, '#travel', 'Travel'],
   [faq?.length, '#faq', 'FAQ'],
 ].filter(([visible]) => visible);
@@ -258,11 +258,6 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
     ${story.timeline?.length ? timeline(story.timeline, 'date') : ''}
   </section>` : ''}
   ${countdown}
-  ${schedule?.length ? section('schedule', 'Our special day', `
-    ${stationery('banquet', 'stationery-art banquet-art')}
-    ${pearlDivider()}
-    <p class="section-note">All times are local to the venue (${e(venueTime)}).</p>
-    ${timeline(schedule, 'time')}`, 'schedule ivory-panel', 'Order of events') : ''}
   ${details?.dressCode ? section('attire', 'Dress code', `
     <div class="invitation-card" data-reveal>${ornaments('tux', 'bow', 'gown')}${pearlDivider()}<p class="eyebrow">Black tie / Formal</p><p>${e(details.dressCode)}</p></div>`, 'attire') : ''}
   ${details ? section('travel', 'Directions', `
