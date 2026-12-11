@@ -313,7 +313,7 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
     <a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
-${content.envelope && content.music ? '<audio id="invitation-audio" src="invitation.mp3" loop preload="none"></audio>' : ''}
+${content.envelope && content.music ? '<audio id="invitation-audio" src="atlasaudio-emotional-wedding-645985.mp3" loop preload="none"></audio>' : ''}
 </body>
 </html>
 `;
