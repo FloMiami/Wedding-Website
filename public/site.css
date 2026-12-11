@@ -247,9 +247,9 @@ dialog::backdrop { background: #13120fdf; }
   overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: .5rem; overscroll-behavior-inline: contain;
 }
 .gallery-grid a { flex: 1 0 28%; scroll-snap-align: center; padding: .6rem; border: 1px solid var(--line); background: var(--white); }
-.gallery-grid img { filter: grayscale(1); }
+.gallery-grid img { filter: none; }
 .gallery-grid a:first-child img { aspect-ratio: 4 / 5; }
-.dialog-body img { filter: grayscale(1); }
+.dialog-body img { filter: none; }
 .countdown { background: var(--ink); color: var(--white); text-align: center; }
 .countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 32rem; margin: 1.5rem auto; border-block: 1px solid #fffaf569; }
 .countdown-grid div { padding: .8rem .15rem; }
