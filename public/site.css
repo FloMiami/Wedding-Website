@@ -788,3 +788,24 @@ body.stationery-site {
 /* Oversized invitation, preserving room for the hinged flap. */
 .gate-art { width:min(96vw, 48rem, 115svh); }
 @media (max-width:46rem) { .gate-art { width:96vw; aspect-ratio: 1.25; } .gate-seal-wrap { width:min(11rem,43vw); } .gate-open::after { top:calc(50% + 39vw + 1.5rem); } }
+
+/* Full-screen portrait invitation cover, inspired by the supplied stationery reference. */
+.gate-art { width:100%; height:100%; aspect-ratio:auto; border:0; border-radius:0; box-shadow:none; background:var(--paper-grain),linear-gradient(125deg,#f8f5ee,#e9e3d9); }
+.gate-flap-upper { height:78%; filter:drop-shadow(0 5px 5px #76634e38); }
+.gate-flap-upper::before,.gate-flap-upper::after { clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%); }
+.gate-flap-upper::after { background:repeating-linear-gradient(125deg,#9b897609 0 1px,transparent 1px 4px),var(--paper-grain),linear-gradient(145deg,#fffdf8,#f1ede4 65%,#e5ded1); }
+.gate-flap-upper img { display:none; }
+.gate-flap-lower { background:linear-gradient(38deg,#f5f0e8 49.7%,#cfc3b4 50%,transparent 50.5%) left bottom/50% 48% no-repeat,linear-gradient(-38deg,#f5f0e8 49.7%,#cfc3b4 50%,transparent 50.5%) right bottom/50% 48% no-repeat; }
+.gate-flap-lower::after { background:var(--paper-grain),linear-gradient(160deg,#faf7f0,#e9e1d5); }
+.gate-cover-copy { position:absolute; top:clamp(3rem,15svh,10rem); left:5%; right:5%; display:flex; flex-direction:column; align-items:center; gap:clamp(.5rem,1.7svh,1.1rem); color:#514b42; }
+.gate-cover-title { font:400 clamp(1rem,4vw,1.65rem)/1.3 var(--serif); text-transform:uppercase; letter-spacing:.13em; }
+.gate-cover-emblem { display:grid; place-items:center; width:3.4rem; height:4.3rem; border:3px double #9a9183; border-radius:48%; font:2.6rem var(--serif); }
+.gate-cover-names { font:400 clamp(2.5rem,10vw,5rem)/1.15 var(--script); }
+.gate-cover-request { font:italic clamp(1.05rem,4.2vw,1.6rem)/1.3 var(--serif); letter-spacing:.04em; }
+.gate-cover-rule { font-size:.9rem; }
+.gate-cover-tap { font:.7rem var(--sans); letter-spacing:.24em; text-transform:uppercase; }
+.gate-open::after { display:none; }
+.gate-seal-wrap { top:77%; width:clamp(6rem,32vw,10rem); aspect-ratio:.83; border-radius:48%; background:radial-gradient(ellipse,#f6efe3 53%,#d9cbb7 55%,#fff9ed 59%,#e4d7c4 65%,#f7f0e4 72%); box-shadow:0 5px 10px #65544345,inset 0 0 5px #fff; }
+.gate-seal-wrap::before { inset:12%; clip-path:none; border-radius:48%; border:2px solid #d8cbb9; background:none; }
+.gate-seal-wrap::after { content:"❧"; inset:0; display:grid; place-items:center; clip-path:none; background:none; font:clamp(3rem,15vw,5rem) var(--serif); color:#e1d4c1; text-shadow:1px 1px #fff,-1px -1px #b9aa96; }
+.opening .gate-cover-copy { animation:classic-unseal .25s ease both; }
