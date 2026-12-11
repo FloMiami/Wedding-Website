@@ -206,7 +206,7 @@ dialog::backdrop { background: #13120fdf; }
 /* Invitation and printed editorial sections */
 .header { border-bottom: 1px solid var(--line); }
 .hero { min-height: min(82svh, 56rem); align-items: end; padding-bottom: clamp(5rem, 13vh, 9rem); }
-.hero > picture img { filter: grayscale(1); object-position: center 38%; }
+.hero > picture img { filter: none; object-position: center 38%; }
 .hero::after { background: linear-gradient(180deg, #1717170a 8%, #17171734 40%, #171717e8 100%); }
 .hero h1 { font-style: italic; font-size: clamp(4rem, 11vw, 9rem); }
 .hero .eyebrow { margin-bottom: .65rem; }
