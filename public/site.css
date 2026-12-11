@@ -403,3 +403,84 @@ dialog::backdrop { background: #13120fdf; }
 @keyframes timeline-art { from { translate: 12px 0; opacity: 0; } to { translate: 0 0; opacity: 1; } }
 
 .travel-venue { margin-top: 2.4rem; text-align: center; }
+
+
+/* Heirloom stationery direction — original vector ornaments, no remote assets.
+   Preview only: preserve the invitation's existing behavior and content. */
+:root {
+  --heirloom-wine: #6e2c3b;
+  --heirloom-deep: #54232f;
+  --heirloom-gold: #80675e;
+  --heirloom-lace: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%2274%22%20viewBox%3D%220%200%20120%2074%22%3E%3Cg%20stroke%3D%22%23fff9ef%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0%205H120M0%2010H120%22%20stroke-width%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M0%2012Q15%2033%2030%2012Q45%2033%2060%2012Q75%2033%2090%2012Q105%2033%20120%2012M0%2015Q15%2039%2030%2015Q45%2039%2060%2015Q75%2039%2090%2015Q105%2039%20120%2015%22%20stroke-width%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M0%2018Q-1%2048%2030%2064Q59%2048%2060%2018Q61%2048%2090%2064Q119%2048%20120%2018%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M0%2021Q7%2047%2030%2058Q53%2047%2060%2021Q67%2047%2090%2058Q113%2047%20120%2021%22%20stroke-width%3D%22.6%22%20stroke-dasharray%3D%221%202%22%2F%3E%3Cg%20id%3D%22flower%22%3E%3Cpath%20d%3D%22M30%2033C14%2019%2011%2039%2025%2039C10%2048%2028%2056%2030%2042C33%2056%2049%2048%2035%2039C49%2039%2046%2019%2030%2033Z%22%20stroke-width%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2238%22%20r%3D%223.1%22%20stroke-width%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M30%2054V47M30%2050Q19%2045%2020%2053Q25%2057%2030%2050M30%2050Q41%2045%2040%2053Q35%2057%2030%2050M5%2027Q13%2031%2012%2042M55%2027Q47%2031%2048%2042%22%20stroke-width%3D%22.7%22%2F%3E%3C%2Fg%3E%3Cuse%20href%3D%22%23flower%22%20x%3D%2260%22%2F%3E%3Cg%20stroke-width%3D%22.6%22%3E%3Cpath%20d%3D%22M0%2012l7%2012%208-12%208%2012%207-12%208%2012%207-12%208%2012%207-12%208%2012%207-12%208%2012%207-12%208%2012%207-12%208%2012%207-12%22%2F%3E%3Cpath%20d%3D%22M13%2051q4%2012%2017%2013q13-1%2017-13m26%200q4%2012%2017%2013q13-1%2017-13%22%20stroke-dasharray%3D%221.2%202%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --heirloom-lace-ink: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%2274%22%20viewBox%3D%220%200%20120%2074%22%3E%3Cg%20stroke%3D%22%239f8778%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0%205H120M0%2010H120%22%20stroke-width%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M0%2012Q15%2033%2030%2012Q45%2033%2060%2012Q75%2033%2090%2012Q105%2033%20120%2012M0%2015Q15%2039%2030%2015Q45%2039%2060%2015Q75%2039%2090%2015Q105%2039%20120%2015%22%20stroke-width%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M0%2018Q-1%2048%2030%2064Q59%2048%2060%2018Q61%2048%2090%2064Q119%2048%20120%2018%22%20stroke-width%3D%221.2%22%2F%3E%3Cpath%20d%3D%22M0%2021Q7%2047%2030%2058Q53%2047%2060%2021Q67%2047%2090%2058Q113%2047%20120%2021%22%20stroke-width%3D%22.6%22%20stroke-dasharray%3D%221%202%22%2F%3E%3Cg%20id%3D%22flower%22%3E%3Cpath%20d%3D%22M30%2033C14%2019%2011%2039%2025%2039C10%2048%2028%2056%2030%2042C33%2056%2049%2048%2035%2039C49%2039%2046%2019%2030%2033Z%22%20stroke-width%3D%22.85%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2238%22%20r%3D%223.1%22%20stroke-width%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M30%2054V47M30%2050Q19%2045%2020%2053Q25%2057%2030%2050M30%2050Q41%2045%2040%2053Q35%2057%2030%2050M5%2027Q13%2031%2012%2042M55%2027Q47%2031%2048%2042%22%20stroke-width%3D%22.7%22%2F%3E%3C%2Fg%3E%3Cuse%20href%3D%22%23flower%22%20x%3D%2260%22%2F%3E%3Cg%20stroke-width%3D%22.6%22%3E%3Cpath%20d%3D%22M0%2012l7%2012%208-12%208%2012%207-12%208%2012%207-12%208%2012%207-12%208%2012%207-12%208%2012%207-12%208%2012%207-12%208%2012%207-12%22%2F%3E%3Cpath%20d%3D%22M13%2051q4%2012%2017%2013q13-1%2017-13m26%200q4%2012%2017%2013q13-1%2017-13%22%20stroke-dasharray%3D%221.2%202%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --heirloom-ribbon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20260%2065%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2380675e%22%20stroke-width%3D%221.1%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M124%2028C104%204%2079%205%2087%2023c6%2012%2023%2011%2037%2010M136%2028C156%204%20181%205%20173%2023c-6%2012-23%2011-37%2010M124%2034c-19%2018-41%2022-61%2020%2021-5%2031-10%2039-21M136%2034c19%2018%2041%2022%2061%2020-21-5-31-10-39-21%22%2F%3E%3Cpath%20d%3D%22M122%2027q8-5%2016%200v10q-8%205-16%200Z%22%2F%3E%3Cpath%20d%3D%22M122%2030Q101%2018%2091%2017m47%2013q21-12%2031-13M126%2037Q112%2054%2095%2059m39-22q14%2017%2031%2022%22%2F%3E%3Cpath%20d%3D%22M3%2034h74M183%2034h74M3%2037h65m124%200h65%22%2F%3E%3Cpath%20d%3D%22m10%2030-4%204%204%204m240-8%204%204-4%204%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --heirloom-grain: radial-gradient(ellipse at 20% 30%, #9b79660b 0, transparent 60%), repeating-linear-gradient(116deg, #6d4b3506 0 1px, transparent 1px 4px);
+}
+body { background-image: var(--heirloom-grain); }
+#invitation-gate, #invitation-gate::backdrop { background-color: #efe6d9; }
+.flap-ink {
+  background-image: var(--heirloom-lace-ink), var(--heirloom-grain), linear-gradient(145deg,#fffcf5,#e1d1bf);
+  background-size: 116px 72px, auto, auto;
+  background-blend-mode: soft-light, normal, normal;
+}
+.gate-fold {
+  background-image: var(--heirloom-grain), linear-gradient(34deg,#d9cabb,#faf5ee 50%,#e4d7c8);
+}
+.gate-flap::after {
+  background: #fffdf7;
+  filter: drop-shadow(0 2px 2px #7a655336);
+}
+.gate-monogram { color: #785d52; }
+.hero::before {
+  content: ""; position: absolute; inset: clamp(.7rem, 3vw, 2rem);
+  pointer-events: none; border: 1px solid #fffaf58c;
+  outline: 1px solid #fffaf53b; outline-offset: 5px;
+}
+.hero-content { position: relative; z-index: 1; }
+.welcome .ornament { font-size: 0; margin: 0 auto 1.1rem; width: min(15rem, 78vw); height: 3.5rem; background: var(--heirloom-ribbon) center / contain no-repeat; }
+.welcome, .schedule, .faq, .gallery, .rsvp { background-image: var(--heirloom-grain); }
+.invitation-card { border-color: var(--heirloom-gold); outline-color: #80675e55; }
+.invitation-card::before {
+  content: ""; display: block; width: min(13rem, 100%); height: 3rem;
+  background: var(--heirloom-ribbon) center / contain no-repeat; margin: 0 auto .6rem;
+  pointer-events: none;
+}
+.story-photo img, .footer-photo img { outline: 1px solid #9f877877; outline-offset: 5px; }
+.gallery-grid a { padding: .6rem .6rem .95rem; box-shadow: 0 5px 14px #6b483514; }
+.countdown, .food-menu, .rsvp {
+  position: relative; isolation: isolate;
+  background-color: var(--heirloom-wine); color: var(--white);
+  padding-block: calc(var(--section-space) + 2.2rem);
+}
+.countdown::before, .countdown::after, .food-menu::before, .food-menu::after, .rsvp::before, .rsvp::after {
+  content: ""; position: absolute; inset: 0 0 auto; height: 54px;
+  background: var(--heirloom-lace) center top / 88px 54px repeat-x;
+  pointer-events: none; opacity: .9; z-index: -1;
+}
+.countdown::after, .food-menu::after, .rsvp::after { inset: auto 0 0; transform: rotate(180deg); }
+.countdown > .wrap { position: relative; padding: clamp(1.4rem, 4vw, 3rem) .6rem; max-width: 40rem; border: 1px solid #fffaf580; outline: 1px solid #fffaf540; outline-offset: -6px; }
+.countdown-grid { border-color: #fffaf582; }
+.food-menu .invitation-card, .rsvp .invitation-card { border-color: #fffaf5a0; outline-color: #fffaf54a; }
+.food-menu .invitation-card::before, .rsvp .invitation-card::before { filter: brightness(0) invert(1); opacity: .8; }
+.rsvp-status, .rsvp-form fieldset { border-color: #fffaf580; }
+.rsvp-form input[type="radio"] { accent-color: #f8e8d7; }
+.rsvp-form button { background: var(--paper); color: var(--heirloom-deep); }
+.rsvp-form button:hover { background: #eadcc9; color: var(--heirloom-deep); }
+.guide .dark-card { background-color: var(--heirloom-deep); }
+.section h2 em, .welcome h2 em { font-weight: 400; }
+@media (prefers-reduced-motion: no-preference) {
+  .invitation-revealed .hero::before { animation: heirloom-frame 1.4s .2s both; }
+  .invitation-revealed .welcome .ornament { animation: heirloom-frame 1s .35s both; }
+  .section h2.in-view { animation: heirloom-print .85s cubic-bezier(.2,.65,.25,1) both; }
+  .schedule-list li.in-view .engraving { animation: heirloom-ink .8s .15s both; }
+  .invitation-card.in-view::before { animation: heirloom-frame .9s .15s both; }
+  .gallery-grid a { transition: box-shadow .25s ease; }
+  .gallery-grid a:hover { box-shadow: 0 8px 22px #6b48352b; }
+}
+@keyframes heirloom-frame { from { opacity: 0; } to { opacity: 1; } }
+@keyframes heirloom-print { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+@keyframes heirloom-ink { from { opacity: 0; translate: 8px 0; scale: .94; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@media (max-width: 24rem) {
+  .countdown > .wrap { width: calc(100% - 1.8rem); }
+  .countdown-grid span { letter-spacing: .04em; }
+}
