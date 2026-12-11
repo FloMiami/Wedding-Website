@@ -29,42 +29,33 @@
     }
   },
   "details": {
-    "venue": "Beau Château",
+    "venue": "Beau Château Banquets & Events",
     "address": "11535 S Cicero Ave, Alsip, IL 60803",
-    "ceremony": "Ceremony at 6:00 PM. Please arrive at 5:15 PM.",
-    "reception": "Cocktails, dinner, and dancing follow the ceremony.",
+    "ceremony": "Ceremony at 4:00 PM at Holy Name Cathedral.",
+    "reception": "Reception from 6:00 PM to midnight.",
     "dressCode": "Black tie. We invite guests to wear a tuxedo or an evening gown.",
-    "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Beau+Chateau%2C+11535+S+Cicero+Ave%2C+Alsip%2C+IL+60803"
+    "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Beau+Chateau%2C+11535+S+Cicero+Ave%2C+Alsip%2C+IL+60803",
+    "ceremonyVenue": "Holy Name Cathedral",
+    "ceremonyAddress": "730 N Wabash Ave, Chicago, IL 60611",
+    "ceremonyDirectionsUrl": "https://www.google.com/maps/search/?api=1&query=Holy+Name+Cathedral+730+N+Wabash+Ave+Chicago"
   },
   "schedule": [
     {
-      "time": "5:15 PM",
-      "title": "Guest arrival",
-      "description": "Find a seat and say hello before the ceremony.",
-      "art": "letter"
-    },
-    {
-      "time": "6:00 PM",
+      "time": "4:00 PM",
       "title": "The ceremony",
-      "description": "Join us as we exchange vows at Beau Château.",
+      "description": "Join us as we exchange vows at Holy Name Cathedral.",
       "art": "rings"
     },
     {
-      "time": "6:30 PM",
-      "title": "Cocktail hour",
-      "description": "Drinks and small bites before dinner.",
+      "time": "6:00 PM",
+      "title": "The reception",
+      "description": "Celebrate with us at Beau Château.",
       "art": "coupe"
     },
     {
-      "time": "7:30 PM",
-      "title": "Dinner & dancing",
-      "description": "Dinner, toasts, and a night on the dance floor.",
-      "art": "disco"
-    },
-    {
-      "time": "10:30 PM",
-      "title": "Send-off",
-      "description": "Join us for a farewell outside the estate.",
+      "time": "12:00 AM",
+      "title": "Reception concludes",
+      "description": "Thank you for celebrating with us.",
       "art": "car"
     }
   ],
@@ -85,7 +76,7 @@
   "travel": [
     {
       "title": "Plan your trip",
-      "description": "Beau Château is in Alsip, in Chicago’s southwest suburbs. Allow extra time for traffic and check your route before traveling."
+      "description": "The ceremony is in downtown Chicago and the reception is in Alsip. Allow extra time for travel between venues."
     }
   ],
   "party": [
@@ -105,7 +96,7 @@
     },
     {
       "question": "When should I arrive?",
-      "answer": "Please arrive at 5:15 PM ahead of the 6:00 PM ceremony."
+      "answer": "The ceremony begins at 4:00 PM at Holy Name Cathedral. The reception begins at 6:00 PM at Beau Château."
     },
     {
       "question": "Is there parking at the venue?",
@@ -132,8 +123,8 @@
   "envelope": true,
   "music": true,
   "event": {
-    "start": "2028-06-09T17:15:00-05:00",
-    "end": "2028-06-10T02:30:00-05:00",
+    "start": "2028-06-09T16:00:00-05:00",
+    "end": "2028-06-10T00:00:00-05:00",
     "countdown": true
   },
   "localGuide": [
