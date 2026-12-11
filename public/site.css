@@ -853,3 +853,5 @@ body.stationery-site {
  .opening .gate-stage { animation:none; }
 }
 @keyframes book-page-turn { 0% {transform:rotateY(0)} 100% {transform:rotateY(-178deg)} }
+
+.gate-open::after {display:none;} .cover-stars {position:absolute;inset:0;pointer-events:none;} .cover-star {position:absolute;left:var(--x);top:var(--y);font-size:var(--size);line-height:1;color:#fff;text-shadow:0 0 9px #fff;opacity:.45;} @media (prefers-reduced-motion:no-preference) {.cover-star {animation:star-shine 2.8s var(--delay) ease-in-out infinite;}} @keyframes star-shine {0%,100%{opacity:.08;transform:scale(.3)} 45%{opacity:1;transform:scale(1.5);text-shadow:0 0 12px white,0 0 22px white} 70%{opacity:.25;transform:scale(.65)}}
