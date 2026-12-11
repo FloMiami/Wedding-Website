@@ -26,27 +26,7 @@
     "photo": {
       "src": "images/olive-grove.webp",
       "alt": "A couple sits together in an olive grove"
-    },
-    "timeline": [
-      {
-        "date": "The beginning",
-        "title": "The first hello",
-        "description": "We met at Dominican University through a mutual friend.",
-        "art": "coupe"
-      },
-      {
-        "date": "Our first date",
-        "title": "Shedd Aquarium",
-        "description": "A month later, we made it official.",
-        "art": "case"
-      },
-      {
-        "date": "December 2025",
-        "title": "The proposal",
-        "description": "After three years of dating, Alex asked Leidy to marry him.",
-        "art": "rings"
-      }
-    ]
+    }
   },
   "details": {
     "venue": "Beau Château",
