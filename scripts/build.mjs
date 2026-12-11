@@ -303,7 +303,7 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
   ${content.footerPhoto ? `<figure class="footer-photo">${image(content.footerPhoto)}</figure>` : ''}
   <div class="wrap footer-inner">
     <div><a class="monogram" href="#top" aria-label="${monogramLabel}">${initials}</a><p>${shortDate} · ${e(content.location)}</p>${details ? `<p>${e(details.venue)}</p>` : ''}</div>
-    ${contact && (contact.message || email) ? `<div id="contact"><h2>Questions?</h2><p>${e(contact.message)}</p>${email ? `<a class="text-link" href="mailto:${e(email)}">Email us</a>` : ''}</div>` : ''}
+    <div id="contact"><h2>Contact us</h2><p>For any wedding-related questions, please reach out to us.</p><p>Alexandro Daniel Soto<br><a class="text-link" href="tel:+16306993491">(630) 699-3491</a></p><p>Leidy Sandra Gomez<br><a class="text-link" href="tel:+16308633120">(630) 863-3120</a></p></div>
     ${content.envelope ? '<button class="text-link replay-gate" type="button" hidden>Replay envelope</button>' : ''}
     <a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </div>
