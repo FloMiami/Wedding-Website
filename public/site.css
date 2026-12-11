@@ -29,8 +29,9 @@
   --champagne: #d9c7b0;
   --ink: #2a211f;
   --muted: #6a5a55;
-  --wine: #6e2c3b;
-  --wine-deep: #4f1f2c;
+  --wine: #655321;
+  --pastel-yellow: #fff1b8;
+  --wine-deep: #59491f;
   --olive: #2a211f;
   --line: #d5c4b4;
   --white: #fffaf3;
@@ -46,7 +47,7 @@
   --lace-border: url("images/ornaments/lace-border.webp");
   --envelope-tulle: url("images/ornaments/envelope-tulle.webp");
   --paper-grain: radial-gradient(ellipse at 18% 12%, #9b796612 0, transparent 55%),
-    radial-gradient(ellipse at 82% 78%, #6e2c3b08 0, transparent 50%),
+    radial-gradient(ellipse at 82% 78%, #9e823608 0, transparent 50%),
     repeating-linear-gradient(118deg, #6d4b3508 0 1px, transparent 1px 5px);
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -589,12 +590,12 @@ body.stationery-site {
   display: block; width: min(14rem, 70vw); margin: 0 auto 1rem;
   aspect-ratio: 5 / 3; fill: none; stroke: currentColor; color: var(--wine);
 }
-.locket-art { width: min(5.5rem, 28vw); aspect-ratio: 1; color: #f4e6d8; }
+.locket-art { width: min(5.5rem, 28vw); aspect-ratio: 1; color: var(--wine-deep); }
 .coach-art, .banquet-art, .villa-art { color: inherit; opacity: .92; }
 
 .burgundy-lace {
   position: relative; isolation: isolate;
-  background-color: var(--wine); color: var(--white);
+  background-color: var(--pastel-yellow); color: var(--ink);
   padding-block: calc(var(--section-space) + 1.8rem);
 }
 .burgundy-lace::before, .burgundy-lace::after {
@@ -602,26 +603,26 @@ body.stationery-site {
   translate: -50% 0; height: 74px;
   background: var(--lace-border) center top / min(100%, 36rem) auto no-repeat;
   pointer-events: none; opacity: .94; z-index: 0;
-  filter: drop-shadow(0 1px 0 #4f1f2c22);
+  filter: drop-shadow(0 1px 0 #59491f22);
 }
 .burgundy-lace::before { top: .35rem; }
 .burgundy-lace::after { bottom: .35rem; transform: rotate(180deg); }
 .burgundy-lace > .wrap { position: relative; z-index: 1; }
 .burgundy-lace .section-note,
 .burgundy-lace .travel-group p,
-.burgundy-lace .travel-grid p { color: #f3e4d8cc; }
+.burgundy-lace .travel-grid p { color: var(--wine-deep); }
 .burgundy-lace .travel-group li,
-.burgundy-lace .travel-grid > div { border-color: #fffaf555; }
+.burgundy-lace .travel-grid > div { border-color: #9b824866; }
 .burgundy-lace a { color: inherit; }
 .ivory-panel { background: linear-gradient(180deg, #f7efe5, #efe4d6); }
 .lace-panel {
   max-width: 40rem; margin: 0 auto;
   padding: clamp(1.4rem, 4vw, 2.6rem) .8rem;
-  border: 1px solid #fffaf580;
-  outline: 1px solid #fffaf540;
+  border: 1px solid #9b824888;
+  outline: 1px solid #9b824855;
   outline-offset: -7px;
 }
-.countdown-grid { border-color: #fffaf582; }
+.countdown-grid, .countdown-grid div + div { border-color: #9b824888; }
 .invitation-card {
   border-color: var(--gold);
   outline-color: #8a6f5c55;
@@ -629,16 +630,16 @@ body.stationery-site {
 }
 .burgundy-lace .invitation-card {
   background: transparent;
-  border-color: #fffaf5a0;
-  outline-color: #fffaf54a;
-  color: var(--white);
+  border-color: #9b8248a0;
+  outline-color: #9b82484a;
+  color: var(--ink);
 }
-.burgundy-lace .invitation-card .eyebrow { color: #f4e6d8; }
-.rsvp-status, .rsvp-form fieldset { border-color: #fffaf580; }
-.rsvp-form input[type="radio"] { accent-color: #f8e8d7; }
+.burgundy-lace .invitation-card .eyebrow { color: var(--wine-deep); }
+.rsvp-status, .rsvp-form fieldset { border-color: #9b824888; }
+.rsvp-form input[type="radio"] { accent-color: var(--wine-deep); }
 .rsvp-form button { background: var(--paper); color: var(--wine-deep); }
 .rsvp-form button:hover { background: #eadcc9; color: var(--wine-deep); }
-.guide .dark-card { background-color: var(--wine-deep); }
+.guide .dark-card { background-color: var(--pastel-yellow); color: var(--ink); }
 .section h2 em, .welcome h2 em, .registry h2 em, .rsvp h2 em { font-weight: 400; color: inherit; }
 .welcome h2 em { color: var(--wine); font-style: italic; }
 
@@ -652,7 +653,7 @@ body.stationery-site {
   overflow: hidden;
   clip-path: polygon(50% 92%, 12% 58%, 4% 30%, 18% 8%, 38% 8%, 50% 24%, 62% 8%, 82% 8%, 96% 30%, 88% 58%);
   border-radius: 48% 48% 44% 44%;
-  box-shadow: 0 0 0 1px #c9ae9688, 0 14px 28px #6e2c3b22;
+  box-shadow: 0 0 0 1px #c9ae9688, 0 14px 28px #9e823622;
   position: relative;
   background: center / cover no-repeat var(--heart-photo, var(--cream));
   filter: grayscale(.15) contrast(1.05);
@@ -718,3 +719,8 @@ body.stationery-site {
   .gallery-grid a { flex: 0 0 36%; }
   .gate-seal-wrap { width: min(11.5rem, 24vw); }
 }
+
+/* Butter-yellow wedding palette; retain ivory photographic stationery. */
+.burgundy-lace .food-list li + li { border-color: #9b824888; }
+.burgundy-lace .button:hover { color: var(--white); }
+.burgundy-lace .light-button:hover, .burgundy-lace .rsvp-form button:hover { background: #f4e4a3; border-color: var(--wine-deep); color: var(--wine-deep); }
