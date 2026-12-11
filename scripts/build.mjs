@@ -168,7 +168,7 @@ const html = `<!doctype html>
 <meta name="theme-color" content="#f3ebe0">
 <title>${couple} | Wedding</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211-lace">
+<link rel="stylesheet" href="site.css?v=20261211-portrait">
 <script src="site.js" defer></script>
 </head>
 <body class="stationery-site">
@@ -189,6 +189,7 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
   </div>
   <p id="gate-title" class="gate-monogram" tabindex="-1" autofocus>${initials}</p>
   <button class="gate-open" type="button" aria-label="${content.music ? 'Open invitation and play music' : 'Open invitation'}">
+    <span class="gate-cover-copy"><span class="gate-cover-title">The Wedding Invitation</span><span class="gate-cover-emblem">❧</span><span class="gate-cover-names">${names[0]} &amp; ${names[1]}</span><span class="gate-cover-request">request the honor of your presence</span><span class="gate-cover-rule">──── ✦ ────</span><span class="gate-cover-tap">Tap to open</span></span>
     <span class="gate-seal-wrap">
       <img class="gate-seal" src="${imagePath(seal)}" alt="" decoding="async" fetchpriority="high">
     </span>
