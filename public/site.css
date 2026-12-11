@@ -784,3 +784,7 @@ body.stationery-site {
 .gate-seal-wrap::after { clip-path:polygon(45% 37%,55% 37%,77% 100%,60% 85%,51% 54%,40% 85%,23% 100%); }
 .gate-open::after { content:"Tap to open"; position:absolute; top:calc(50% + min(32vw,10rem) + 2rem); left:0; right:0; font: .7rem var(--sans); letter-spacing:.22em; text-transform:uppercase; color:#76685d; }
 .opening .gate-open::after { opacity:0; }
+
+/* Oversized invitation, preserving room for the hinged flap. */
+.gate-art { width:min(96vw, 48rem, 115svh); }
+@media (max-width:46rem) { .gate-art { width:96vw; aspect-ratio: 1.25; } .gate-seal-wrap { width:min(11rem,43vw); } .gate-open::after { top:calc(50% + 39vw + 1.5rem); } }
