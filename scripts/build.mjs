@@ -220,7 +220,7 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
   ${details ? section('details', 'Event details', `
     <div class="details-stationery">
       <div class="invitation-card" data-reveal>
-        ${floralDivider()}
+        <img src="IMG_5658.jpeg" alt="Holy Name Cathedral watercolor" style="width:100%;height:auto;display:block;margin:0 auto 1.25rem;">
         <p class="event-date"><time datetime="${e(content.date)}">${fullDate}</time></p>
         <p class="eyebrow">The Ceremony</p>
         <h3>${e(details.ceremonyVenue)}</h3><p>${e(details.ceremonyAddress)}</p>
@@ -228,7 +228,7 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
         <a class="button" href="${httpsUrl(details.ceremonyDirectionsUrl)}">Get directions</a>
       </div>
       <div class="invitation-card" data-reveal>
-        ${stationery('villa', 'stationery-art villa-art')}
+        <img src="IMG_5659.jpeg" alt="Beau Château watercolor" style="width:100%;height:auto;display:block;margin:0 auto 1.25rem;">
         <p class="eyebrow">The Reception</p>
         <h3>${e(details.venue)}</h3><p>${e(details.address)}</p>
         <p>${e(details.reception)}</p>
