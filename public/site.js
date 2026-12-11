@@ -85,10 +85,14 @@ const replay = document.querySelector('.replay-gate');
 if (gate?.showModal) {
   const root = document.documentElement;
   let revealTimer;
+  const openMs = Number(gate.dataset.openMs) || 4200;
   function showEnvelope() {
+    clearTimeout(revealTimer);
     gate.classList.remove('opening');
     root.classList.remove('invitation-revealed');
     root.classList.add('gate-locked');
+    // Force layout so replay restarts CSS animations from the closed pose.
+    void gate.offsetWidth;
     gate.showModal();
   }
 
@@ -108,11 +112,16 @@ if (gate?.showModal) {
       player.volume = 1;
       player.play().catch(() => {});
     }
+    if (motion.matches) {
+      gate.close();
+      return;
+    }
     gate.classList.add('opening');
-    revealTimer = setTimeout(() => gate.close(), motion.matches ? 0 : 920);
+    revealTimer = setTimeout(() => gate.close(), openMs);
   });
   gate.addEventListener('close', () => {
     clearTimeout(revealTimer);
+    gate.classList.remove('opening');
     root.classList.remove('gate-locked');
     root.classList.add('invitation-revealed');
     document.querySelector('main').focus({ preventScroll: true });

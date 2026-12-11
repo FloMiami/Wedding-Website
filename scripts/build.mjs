@@ -104,12 +104,24 @@ const seal = { src: 'images/ornaments/wax-seal-al.webp' };
 const envelopeClosed = { src: 'images/ornaments/envelope-closed.webp' };
 const envelopeTulle = { src: 'images/ornaments/envelope-tulle.webp' };
 const laceBorder = { src: 'images/ornaments/lace-border.webp' };
+const flapUpper = { src: 'images/ornaments/flap-upper-photo.webp' };
+const flapLower = { src: 'images/ornaments/flap-lower-photo.webp' };
+const silkLeft = { src: 'images/ornaments/silk-left.webp' };
+const silkRight = { src: 'images/ornaments/silk-right.webp' };
+const envelopeLiner = { src: 'images/ornaments/envelope-liner.webp' };
 const bowKeep = { src: 'images/IMG_2565.jpeg' };
 const ornamentPhotos = [
   envelopeClosed,
   envelopeTulle,
   laceBorder,
   seal,
+  flapUpper,
+  flapLower,
+  silkLeft,
+  silkRight,
+  envelopeLiner,
+  { src: 'images/ornaments/flap-upper.webp' },
+  { src: 'images/ornaments/flap-lower.webp' },
   { src: 'images/ornaments/ribbon-divider.webp' },
   { src: 'images/ornaments/floral-divider.webp' },
   { src: 'images/ornaments/met-lace-ivory.webp' },
@@ -120,9 +132,16 @@ const ornamentPhotos = [
 const heroSmall = content.hero?.smallSrc ? { src: content.hero.smallSrc } : null;
 const photos = [
   content.envelope ? seal : null,
+  content.envelope ? flapUpper : null,
+  content.envelope ? flapLower : null,
+  content.envelope ? silkLeft : null,
+  content.envelope ? silkRight : null,
+  content.envelope ? envelopeLiner : null,
   content.envelope ? envelopeClosed : null,
   bowKeep,
-  ...ornamentPhotos.filter(photo => photo.src !== seal.src && photo.src !== envelopeClosed.src),
+  ...ornamentPhotos.filter(photo => ![
+    seal.src, flapUpper.src, flapLower.src, silkLeft.src, silkRight.src, envelopeLiner.src, envelopeClosed.src,
+  ].includes(photo.src)),
   content.hero, heroSmall, story?.photo, content.footerPhoto, ...(gallery ?? []),
 ].filter(Boolean);
 await Promise.all(photos.map(async photo => {
@@ -153,16 +172,25 @@ const html = `<!doctype html>
 <script src="site.js" defer></script>
 </head>
 <body class="stationery-site">
-${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" data-event-date="${e(content.date)}">
-  <div class="gate-paper" aria-hidden="true" data-parallax="lace">
-    <img class="gate-envelope" src="${imagePath(envelopeClosed)}" alt="" decoding="async" fetchpriority="high">
-    <div class="gate-flap" hidden></div>
-    <div class="gate-fold" hidden></div>
+${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" data-event-date="${e(content.date)}" data-open-ms="4200">
+  <div class="gate-stage" aria-hidden="true">
+    <div class="gate-art">
+      <div class="gate-stationery">
+        <p class="gate-invite-kicker">You’re invited</p>
+        <p class="gate-invite-names">${names[0]} <em>&amp;</em> ${names[1]}</p>
+        <p class="gate-invite-meta"><time datetime="${e(content.date)}">${shortDate}</time><span aria-hidden="true"> · </span>${e(content.location)}</p>
+      </div>
+      <img class="gate-liner" src="${imagePath(envelopeLiner)}" alt="" decoding="async" fetchpriority="high">
+      <div class="gate-flap gate-flap-upper"><img src="${imagePath(flapUpper)}" alt="" decoding="async" fetchpriority="high"></div>
+      <div class="gate-flap gate-flap-lower"><img src="${imagePath(flapLower)}" alt="" decoding="async" fetchpriority="high"></div>
+      <div class="gate-silk gate-silk-left"><img src="${imagePath(silkLeft)}" alt="" decoding="async"></div>
+      <div class="gate-silk gate-silk-right"><img src="${imagePath(silkRight)}" alt="" decoding="async"></div>
+    </div>
   </div>
   <p id="gate-title" class="gate-monogram" tabindex="-1" autofocus>${initials}</p>
   <button class="gate-open" type="button" aria-label="${content.music ? 'Open invitation and play music' : 'Open invitation'}">
     <span class="gate-seal-wrap">
-      <img class="gate-seal" src="${imagePath(seal)}" alt="" decoding="async">
+      <img class="gate-seal" src="${imagePath(seal)}" alt="" decoding="async" fetchpriority="high">
     </span>
   </button>
 </dialog>` : ''}

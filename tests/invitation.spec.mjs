@@ -12,10 +12,15 @@ test('the full phone envelope opens on tap, starts full-volume music, and can be
   const activation = gate.getByRole('button', { name: 'Open invitation and play music' });
   const audio = page.locator('#invitation-audio');
   await expect(gate).toBeVisible();
-  await expect(gate).toHaveText(content.couple.map(name => [...name][0]).join(' & '));
+  await expect(gate.locator('#gate-title')).toHaveText(content.couple.map(name => [...name][0]).join(' & '));
+  await expect(gate.locator('.gate-invite-names')).toContainText(content.couple.join(' & '));
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await expect.poll(() => page.locator('body').evaluate(el => getComputedStyle(el).overflow)).toBe('hidden');
-  await expect.poll(() => gate.locator('img.gate-envelope').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await expect.poll(() => gate.locator('img.gate-liner').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await expect.poll(() => gate.locator('.gate-flap-upper img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await expect.poll(() => gate.locator('.gate-flap-lower img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await expect.poll(() => gate.locator('.gate-silk-left img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await expect.poll(() => gate.locator('.gate-silk-right img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
   await expect.poll(() => gate.locator('img.gate-seal').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
   await activation.click({ position: { x: 10, y: 10 } });
   await expect(gate).toBeHidden();
