@@ -817,3 +817,13 @@ body.stationery-site {
 /* Continuous paper pocket: eliminate the exposed side wedges. */
 .gate-flap-lower { background:var(--paper-grain),linear-gradient(145deg,#f8f5ee,#e9e1d5); clip-path:none; }
 .gate-flap-lower::after { display:none; }
+
+/* Black evening stationery with understated silver glitter. */
+.gate-art { --black-sparkle: radial-gradient(circle at 13% 19%,#fff9 0 .65px,transparent 1.2px),radial-gradient(circle at 73% 63%,#fff7 0 .5px,transparent 1px),radial-gradient(circle at 37% 82%,#fff5 0 .7px,transparent 1.3px); background:#151416; }
+.gate-flap-lower { background:var(--black-sparkle),linear-gradient(145deg,#252428,#0e0d0f); background-size:53px 71px,83px 97px,109px 61px,100% 100%; }
+.gate-flap-upper::before { background:#77747a; }
+.gate-flap-upper::after { background:var(--black-sparkle),linear-gradient(145deg,#353338,#18171b 58%,#09090b); background-size:53px 71px,83px 97px,109px 61px,100% 100%; }
+.gate-flap-upper { filter:drop-shadow(0 5px 7px #0009); }
+.gate-cover-copy { color:#f5f0e8; }
+.gate-cover-emblem { border-color:#c8c2bb; }
+.gate-seal-wrap { box-shadow:0 5px 14px #0009,inset 0 0 5px #fff; }
