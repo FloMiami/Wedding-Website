@@ -14,10 +14,15 @@ Couple-supplied JPG stills, optimized locally to WebP for the interactive invita
 
 | Local file | Role | Source note |
 | --- | --- | --- |
-| `public/images/ornaments/envelope-closed.webp` | Closed opening-screen envelope (full lace invitation) | Owner-supplied photo `91533922-…_L0_001.jpg`; scaled and compressed to WebP. |
+| `public/images/ornaments/envelope-closed.webp` | Closed opening-screen composite (shown until open starts) | Owner-supplied photo `91533922-…_L0_001.jpg`; scaled and compressed to WebP. |
 | `public/images/ornaments/envelope-tulle.webp` | Opened / inner hero tulle-lace texture | Owner-supplied photo `2998982B-…_L0_001.jpg`; scaled and compressed to WebP. |
 | `public/images/ornaments/lace-border.webp` | Section lace dividers | Owner-supplied photo `B04AD8AD-…_L0_001.jpg`; scaled and compressed to WebP. |
-| `public/images/ornaments/wax-seal-al.webp` | Interactive A&L wax-seal button | Owner-supplied photo `89B43ADC-…_L0_001.jpg`; center-cropped and compressed to WebP. |
+| `public/images/ornaments/wax-seal-al.webp` | Interactive A&L wax-seal button (transparent) | Owner-supplied photo `89B43ADC-…_L0_001.jpg`; paper keyed out, soft shadow retained. |
+| `public/images/ornaments/flap-upper-photo.webp` | Upper embroidered lace flap layer | Cropped/masked from closed envelope; baked seal punched out. |
+| `public/images/ornaments/flap-lower-photo.webp` | Lower embroidered lace flap layer | Cropped/masked from closed envelope; baked seal punched out. |
+| `public/images/ornaments/silk-left.webp` / `silk-right.webp` | Translucent silk halves | Masked from tulle photo; center seal punched out. |
+| `public/images/ornaments/envelope-liner.webp` | Envelope body behind stationery | Closed photo with seal punched for the open sequence. |
+| `public/images/ornaments/flap-upper.webp` / `flap-lower.webp` | Lace-border flap accents (retained) | From lace-border source; lower is vertical flip. |
 
 ## Earlier ornament sources (stationery redesign, retained)
 
