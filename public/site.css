@@ -864,3 +864,18 @@ body.stationery-site {
 #invitation-gate:has(.canva-video) .gate-stage {animation:none;background:#111;}
 .canva-tap {position:absolute;bottom:5%;left:0;right:0;color:white;text-shadow:0 1px 5px black;font: .75rem var(--sans);letter-spacing:.18em;text-transform:uppercase;}
 .opening .canva-tap {display:none;}
+
+/* Champagne-yellow satin palette, coordinated with the Canva invitation. */
+:root {
+ --paper:#fff7dc; --cream:#fff3cf; --pearl:#f5dfa0; --white:#fffdf4;
+ --ink:#49391d; --wine:#84601e; --wine-deep:#684914; --olive:#9a742c; --line:#c6a45b80;
+ --pearl-satin:radial-gradient(ellipse at 15% 12%,#fffbe5e8 0%,transparent 44%),radial-gradient(ellipse at 82% 78%,#fff8d9c9 0%,transparent 42%),linear-gradient(128deg,#e5c46d 0%,#f8e7a9 17%,#fff7d6 30%,#d9b75d 47%,#f4dfa0 62%,#fff5cb 77%,#e6c575 100%);
+}
+body.stationery-site {background-color:var(--paper);background-image:var(--pearl-satin);}
+.stationery-site .header,.stationery-site .gallery,.stationery-site .schedule,.stationery-site .faq,.stationery-site .guide,.stationery-site .details,.stationery-site .attire,.stationery-site .rsvp,.stationery-site .countdown,.stationery-site footer {background:var(--pearl-satin);color:var(--ink);}
+.stationery-site .invitation-card,.stationery-site .ivory-panel,.stationery-site .burgundy-lace .invitation-card {background:linear-gradient(150deg,#fffdf3,#fff4d5);border-color:#c6a45b;box-shadow:0 8px 24px #8d67151c;}
+.stationery-site .burgundy-lace,.stationery-site .guide .dark-card,.stationery-site .food-menu {background:var(--pearl-satin);color:var(--ink);}
+.stationery-site .button,.stationery-site .rsvp-form button {border-color:#a58237;}
+.stationery-site .button:hover,.stationery-site .rsvp-form button:hover {background:#84601e;color:#fffdf4;}
+.stationery-site .rsvp-form input,.stationery-site .rsvp-form select,.stationery-site .rsvp-form textarea {background:#fffaf0;border-color:#c6a45b;}
+.stationery-site .gallery-grid a {background:#fffaf0;border-color:#c6a45b;}
