@@ -252,16 +252,19 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
     ${timeline(schedule, 'time')}`, 'schedule ivory-panel', 'Order of events') : ''}
   ${details ? section('details', 'Event details', `
     <div class="details-stationery">
-      ${stationery('villa', 'stationery-art villa-art')}
-      ${gallery?.[1] || story?.photo ? `<figure class="heart-frame" data-reveal style="--heart-photo:url('${imagePath(gallery?.[1] ?? story.photo)}')">
-        <div class="heart-frame-media" role="img" aria-label="${e((gallery?.[1] ?? story.photo).alt)}"></div>
-        <figcaption>${e(details.venue)}</figcaption>
-      </figure>` : ''}
       <div class="invitation-card" data-reveal>
         ${floralDivider()}
         <p class="event-date"><time datetime="${e(content.date)}">${fullDate}</time></p>
+        <p class="eyebrow">The Ceremony</p>
+        <h3>${e(details.ceremonyVenue)}</h3><p>${e(details.ceremonyAddress)}</p>
+        <p>4:00 PM</p>
+        <a class="button" href="${httpsUrl(details.ceremonyDirectionsUrl)}">Get directions</a>
+      </div>
+      <div class="invitation-card" data-reveal>
+        ${stationery('villa', 'stationery-art villa-art')}
+        <p class="eyebrow">The Reception</p>
         <h3>${e(details.venue)}</h3><p>${e(details.address)}</p>
-        <p>${e(details.ceremony)}</p><p>${e(details.reception)}</p>
+        <p>${e(details.reception)}</p>
         <div class="card-actions">
           ${details.directionsUrl ? `<a class="button" href="${httpsUrl(details.directionsUrl)}">Open in Google Maps</a>` : ''}
           ${ics ? '<a class="button" href="wedding.ics" download>Add to calendar</a>' : ''}
