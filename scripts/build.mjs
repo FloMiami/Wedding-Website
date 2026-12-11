@@ -172,7 +172,7 @@ const html = `<!doctype html>
 <script src="site.js" defer></script>
 </head>
 <body class="stationery-site">
-${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" data-event-date="${e(content.date)}" data-open-ms="4200">
+${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" data-event-date="${e(content.date)}" data-open-ms="1650">
   <div class="gate-stage" aria-hidden="true">
     <div class="gate-art">
       <div class="gate-stationery">
