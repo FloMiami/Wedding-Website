@@ -749,3 +749,22 @@ body.stationery-site {
   .opening .gate-stage { animation: gate-finish .65s 3.45s ease-in-out both; }
 }
 @keyframes gate-finish { from { opacity: 1; } to { opacity: 0; } }
+
+/* Classic pearl envelope: stationary pocket and a single hinged triangular flap. */
+.gate-stage { background: var(--pearl-satin), #f4eee6; }
+.gate-art { width: min(86vw, 32rem, 100svh); aspect-ratio: 1.55; perspective: 1000px; transform-style: flat; background: linear-gradient(145deg,#fffdf8,#e5d9ca); border: 1px solid #b9a898; border-radius: 3px; box-shadow: 0 18px 40px #57443735; }
+.gate-liner, .gate-silk, .gate-flap img, .gate-stationery { display: none; }
+.gate-flap-lower { inset: 0; z-index: 2; background: linear-gradient(145deg,#fffdf9,#e9ded0); clip-path: polygon(0 0,50% 55%,100% 0,100% 100%,0 100%); filter: none; }
+.gate-flap-lower::after { content:""; position:absolute; inset:0; background: linear-gradient(32deg,transparent 49.5%,#b8a797 50%,transparent 50.5%) bottom left / 50% 55% no-repeat,linear-gradient(-32deg,transparent 49.5%,#b8a797 50%,transparent 50.5%) bottom right / 50% 55% no-repeat; }
+.gate-flap-upper { inset: 0 0 auto; height: 62%; transform-origin: 50% 0; z-index: 4; filter: none; }
+.gate-flap-upper::before { content:""; position:absolute; inset:0; clip-path:polygon(0 0,100% 0,50% 100%); background:#b6a596; }
+.gate-flap-upper::after { content:""; position:absolute; inset:0 1px 2px; clip-path:polygon(0 0,100% 0,50% 100%); background:linear-gradient(155deg,#fffefa 12%,#f5eee5 48%,#d9c9b9); }
+.gate-seal-wrap { top:50%; width:min(4.5rem,15vw); }
+@media (prefers-reduced-motion: no-preference) {
+ .opening .gate-flap-lower { animation:none; }
+ .opening .gate-flap-upper { animation: classic-flip 1.05s .18s ease-in-out both; }
+ .opening .gate-seal-wrap { animation: classic-unseal .22s ease-out both; }
+ .opening .gate-stage { animation: gate-finish .35s 1.3s ease both; }
+}
+@keyframes classic-flip { from { transform:rotateX(0); } to { transform:rotateX(180deg); } }
+@keyframes classic-unseal { to { opacity:0; transform:scale(.9); } }
