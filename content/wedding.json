@@ -16,8 +16,12 @@
   "story": {
     "title": "Our Love Story",
     "paragraphs": [
-      "On a road trip through wine country, a missed exit led us to the same little roadside café. One coffee became two, and a chance conversation turned into a ritual of taking the long way home.",
-      "Five years later, on a quiet walk, Alex asked Leidy to marry him. Now we get to celebrate with the people who mean the most to us."
+      "Our story began at Dominican University, where I was studying Nursing and Alex was studying Information Technology. One day, Alex was in the hallway of the university dorms with one of my friends, and she introduced us to each other. Little did we know that this simple introduction would change our lives forever.",
+      "From that day on, he would walk me to class, and we would always sit next to each other in the class we shared.",
+      "Our first date was at the Shedd Aquarium in Chicago, and just a month later, Alex asked me to be his girlfriend. Of course, I said yes! We’ve been inseparable ever since.",
+      "After three years of dating, Alex got down on one knee and asked me to marry him in December 2025. Almost a year later, we welcomed our beautiful baby girl into the world, making our story even more special and turning the two of us into a family of three.",
+      "We are beyond excited to become husband and wife, watch our little family grow, and spend a lifetime creating unforgettable memories together.",
+      "Our forever is just beginning, we can’t wait to share this special moment with each of you."
     ],
     "photo": {
       "src": "images/olive-grove.webp",
@@ -25,21 +29,21 @@
     },
     "timeline": [
       {
-        "date": "May 2021",
+        "date": "The beginning",
         "title": "The first hello",
-        "description": "A chance meeting over coffee in wine country.",
+        "description": "We met at Dominican University through a mutual friend.",
         "art": "coupe"
       },
       {
-        "date": "January 2022",
-        "title": "The long way home",
-        "description": "Our first road trip together made taking the scenic route a tradition.",
+        "date": "Our first date",
+        "title": "Shedd Aquarium",
+        "description": "A month later, we made it official.",
         "art": "case"
       },
       {
-        "date": "August 2024",
-        "title": "The promise",
-        "description": "A question under the trees and a very easy yes.",
+        "date": "December 2025",
+        "title": "The proposal",
+        "description": "After three years of dating, Alex asked Leidy to marry him.",
         "art": "rings"
       }
     ]
