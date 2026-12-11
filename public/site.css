@@ -335,7 +335,7 @@ dialog::backdrop { background: #13120fdf; }
   width: min(100vw, calc(100dvh * .75), 28rem);
   aspect-ratio: 3 / 4;
   transform-style: preserve-3d;
-  contain: layout paint;
+  contain: layout;
 }
 .gate-stationery {
   position: absolute; inset: 18% 12% 22%; z-index: 3;
@@ -366,7 +366,7 @@ dialog::backdrop { background: #13120fdf; }
 .gate-liner { z-index: 2; }
 .gate-flap, .gate-silk {
   position: absolute; inset: 0;
-  transform-style: preserve-3d; backface-visibility: hidden;
+  transform-style: preserve-3d; backface-visibility: visible;
   pointer-events: none;
 }
 .gate-flap-upper {
@@ -457,14 +457,14 @@ dialog::backdrop { background: #13120fdf; }
   100% { transform: translate3d(108%, 6%, 0) rotate(14deg) scaleX(1.12); opacity: 0; }
 }
 @keyframes flap-upper-open {
-  0% { transform: translate3d(0, 0, 0) rotateX(0deg); }
-  32% { transform: translate3d(0, -12%, 36px) rotateX(-58deg); }
-  100% { transform: translate3d(0, -118%, 12px) rotateX(-168deg); opacity: 0; }
+  0% { transform: translateY(0) rotateX(0); opacity: 1; }
+  55% { transform: translateY(-28%) rotateX(-55deg); opacity: 1; }
+  100% { transform: translateY(-105%) rotateX(-82deg); opacity: 0; }
 }
 @keyframes flap-lower-open {
-  0% { transform: translate3d(0, 0, 0) rotateX(0deg); }
-  32% { transform: translate3d(0, 12%, 36px) rotateX(58deg); }
-  100% { transform: translate3d(0, 118%, 12px) rotateX(168deg); opacity: 0; }
+  0% { transform: translateY(0) rotateX(0); opacity: 1; }
+  55% { transform: translateY(28%) rotateX(55deg); opacity: 1; }
+  100% { transform: translateY(105%) rotateX(82deg); opacity: 0; }
 }
 @keyframes stationery-reveal {
   from { opacity: 0; transform: translate3d(0, 14px, 0) scale(.94); }
@@ -738,3 +738,14 @@ body.stationery-site {
 .burgundy-lace .rsvp-form button { background: #fffdf9; border-color: var(--wine-deep); }
 .burgundy-lace .rsvp-form button:hover { background: #e5ddda; }
 .burgundy-lace::before, .burgundy-lace::after { filter: drop-shadow(0 1px 2px #51474438); }
+
+/* Keep the opening layers visible through their folds and finish before the gate closes. */
+@media (prefers-reduced-motion: no-preference) {
+  .opening .gate-seal-wrap { animation-duration: 1.15s; }
+  .opening .gate-silk-left, .opening .gate-silk-right { animation-duration: 1.65s; animation-delay: .35s; }
+  .opening .gate-flap-upper, .opening .gate-flap-lower { animation-duration: 1.85s; animation-delay: .85s; }
+  .opening .gate-stationery { animation-duration: 1.35s; animation-delay: 1.55s; }
+  .opening .gate-liner { animation-duration: 2s; animation-delay: .8s; }
+  .opening .gate-stage { animation: gate-finish .65s 3.45s ease-in-out both; }
+}
+@keyframes gate-finish { from { opacity: 1; } to { opacity: 0; } }
