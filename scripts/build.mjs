@@ -213,18 +213,29 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
       <p class="hero-meta"><time datetime="${e(content.date)}">${heroDate}</time><span aria-hidden="true"></span>${e(content.location)}</p>
       ${rsvp ? '<a class="button hero-button" href="#rsvp">Confirm attendance</a>' : ''}
     </div>
-    <a class="hero-down" href="#welcome" aria-label="Continue to the invitation">↓</a>
+    <a class="hero-down" href="#details" aria-label="Continue to the invitation">↓</a>
   </section>
-  <section id="welcome" class="welcome" aria-labelledby="welcome-heading">
-    <div class="paper-card" data-reveal>
-      ${ribbonDivider()}
-      <p class="eyebrow">You’re invited</p>
-      <h2 id="welcome-heading">A weekend to <em>remember.</em></h2>
-      ${pearlDivider()}
-      <p class="welcome-copy">${e(content.welcome)}</p>
-      ${content.sample ? '<p class="sample-note">Sample invitation · Wedding details and photos are for demonstration.</p>' : ''}
-    </div>
-  </section>
+  ${details ? section('details', 'Event details', `
+    <div class="details-stationery">
+      <div class="invitation-card" data-reveal>
+        ${floralDivider()}
+        <p class="event-date"><time datetime="${e(content.date)}">${fullDate}</time></p>
+        <p class="eyebrow">The Ceremony</p>
+        <h3>${e(details.ceremonyVenue)}</h3><p>${e(details.ceremonyAddress)}</p>
+        <p>4:00 PM</p>
+        <a class="button" href="${httpsUrl(details.ceremonyDirectionsUrl)}">Get directions</a>
+      </div>
+      <div class="invitation-card" data-reveal>
+        ${stationery('villa', 'stationery-art villa-art')}
+        <p class="eyebrow">The Reception</p>
+        <h3>${e(details.venue)}</h3><p>${e(details.address)}</p>
+        <p>${e(details.reception)}</p>
+        <div class="card-actions">
+          ${details.directionsUrl ? `<a class="button" href="${httpsUrl(details.directionsUrl)}">Open in Google Maps</a>` : ''}
+          ${ics ? '<a class="button" href="wedding.ics" download>Add to calendar</a>' : ''}
+        </div>
+      </div>
+    </div>`, 'details', 'Celebrate with us') : ''}
   ${gallery?.length ? section('gallery', 'Glimpse of us', `
     <div class="gallery-grid" aria-label="Wedding photographs">${gallery.map(photo => `<a href="${imagePath(photo)}" data-photo aria-label="View photo: ${e(photo.alt)}">${image(photo)}</a>`).join('')}</div>
     <dialog id="photo-dialog" aria-label="Photo gallery">
@@ -250,27 +261,6 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
     ${pearlDivider()}
     <p class="section-note">All times are local to the venue (${e(venueTime)}).</p>
     ${timeline(schedule, 'time')}`, 'schedule ivory-panel', 'Order of events') : ''}
-  ${details ? section('details', 'Event details', `
-    <div class="details-stationery">
-      <div class="invitation-card" data-reveal>
-        ${floralDivider()}
-        <p class="event-date"><time datetime="${e(content.date)}">${fullDate}</time></p>
-        <p class="eyebrow">The Ceremony</p>
-        <h3>${e(details.ceremonyVenue)}</h3><p>${e(details.ceremonyAddress)}</p>
-        <p>4:00 PM</p>
-        <a class="button" href="${httpsUrl(details.ceremonyDirectionsUrl)}">Get directions</a>
-      </div>
-      <div class="invitation-card" data-reveal>
-        ${stationery('villa', 'stationery-art villa-art')}
-        <p class="eyebrow">The Reception</p>
-        <h3>${e(details.venue)}</h3><p>${e(details.address)}</p>
-        <p>${e(details.reception)}</p>
-        <div class="card-actions">
-          ${details.directionsUrl ? `<a class="button" href="${httpsUrl(details.directionsUrl)}">Open in Google Maps</a>` : ''}
-          ${ics ? '<a class="button" href="wedding.ics" download>Add to calendar</a>' : ''}
-        </div>
-      </div>
-    </div>`, 'details', 'Celebrate with us') : ''}
   ${details?.dressCode ? section('attire', 'Dress code', `
     <div class="invitation-card" data-reveal>${ornaments('tux', 'bow', 'gown')}${pearlDivider()}<p class="eyebrow">Black tie / Formal</p><p>${e(details.dressCode)}</p></div>`, 'attire') : ''}
   ${details ? section('travel', 'Directions', `
@@ -287,7 +277,7 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
     ${content.sample && !registry.links?.length ? '<details class="registry-preview"><summary class="button">View our registry</summary><p>Sample registry. Gift links will appear here when available.</p></details>' : ''}
     </div>`, 'registry', 'With gratitude') : ''}
   ${rsvp ? section('rsvp', 'A seat <em>awaits for you</em>', `
-    ${stationery('heart-locket', 'stationery-art locket-art')}
+    ${ribbonDivider()}
     ${pearlDivider()}
     <div class="invitation-card" data-reveal>
       ${!rsvpUrl ? '<p class="rsvp-status">RSVP is not open yet. When it opens, you’ll find the RSVP link here.</p>' : ''}
