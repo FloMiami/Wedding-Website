@@ -36,7 +36,7 @@ const initials = firstLetters.join(' <i>&amp;</i> ');
 const monogramLabel = firstLetters.join(' &amp; ') + ', ' + couple + ' home';
 
 function imagePath(photo) {
-  if (!/^images\/[\w-]+\.(avif|webp|jpg|jpeg|png)$/i.test(photo.src)) {
+  if (!/^images\/(?:ornaments\/)?[\w-]+\.(avif|webp|jpg|jpeg|png)$/i.test(photo.src)) {
     throw new Error('Photo paths must point to an image inside public/images');
   }
   return e(photo.src);
@@ -63,17 +63,32 @@ const engravingNames = new Set(['bow', 'coupe', 'case', 'rings', 'letter', 'disc
 function engraving(name) {
   return engravingNames.has(name) ? `<svg class="engraving" aria-hidden="true" focusable="false"><use href="engravings.svg#${name}"/></svg>` : '';
 }
+function stationery(name, className = 'stationery-art') {
+  return `<svg class="${className}" aria-hidden="true" focusable="false"><use href="stationery.svg#${name}"/></svg>`;
+}
 function ornaments(...names) {
   return `<div class="ornaments" aria-hidden="true">${names.map(engraving).join('')}</div>`;
+}
+function pearlDivider() {
+  return `<div class="pearl-divider" aria-hidden="true">${stationery('pearl-divider', 'pearl-divider-art')}</div>`;
+}
+function ribbonDivider() {
+  return '<div class="ribbon-divider" aria-hidden="true"></div>';
+}
+function floralDivider() {
+  return '<div class="floral-divider" aria-hidden="true"></div>';
 }
 function timeline(items, label) {
   return `<ol class="schedule-list">${items.map(item => `<li data-reveal><p class="schedule-time">${e(item[label])}</p><div><h3>${e(item.title)}</h3><p>${e(item.description)}</p></div>${engraving(item.art)}</li>`).join('')}</ol>`;
 }
 const countdown = event && Number.isFinite(Date.parse(event.start)) && event.countdown !== false ? section('countdown', 'Countdown', `
-  <div class="countdown-grid" data-countdown="${e(event.start)}" hidden>
-    ${['Days', 'Hours', 'Minutes', 'Seconds'].map(label => `<div><strong data-unit>00</strong><span>${label}</span></div>`).join('')}
-  </div>
-  <p class="event-date"><time datetime="${e(content.date)}">${content.date.slice(8)} . ${content.date.slice(5, 7)} . ${content.date.slice(2, 4)}</time></p><p class="eyebrow" data-countdown-note>Formal invitation to follow</p>`, 'countdown', 'Save the date') : '';
+  <div class="lace-panel">
+    <div class="countdown-grid" data-countdown="${e(event.start)}" hidden>
+      ${['Days', 'Hours', 'Minutes', 'Seconds'].map(label => `<div><strong data-unit>00</strong><span>${label}</span></div>`).join('')}
+    </div>
+    <p class="event-date"><time datetime="${e(content.date)}">${content.date.slice(8)} . ${content.date.slice(5, 7)} . ${content.date.slice(2, 4)}</time></p>
+    <p class="eyebrow" data-countdown-note>Formal invitation to follow</p>
+  </div>`, 'countdown burgundy-lace', 'Save the date') : '';
 function travelGroup(title, entries, art) {
   return entries?.length ? `<div class="travel-group"><h3>${title}</h3><ul>${entries.map(item => `<li>${engraving(art)}<h4>${e(item.name)}</h4><p>${e(item.note)}</p>${external(item.url, item.linkLabel ?? 'More information')}</li>`).join('')}</ul></div>` : '';
 }
@@ -85,9 +100,23 @@ const venueTime = schedule?.length ? new Intl.DateTimeFormat('en-US', {
 const email = contact?.email || '';
 if (email && !/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email)) throw new Error('Invalid contact email');
 
-const bow = { src: 'images/IMG_2565.jpeg' };
+const seal = { src: 'images/ornaments/wax-seal.webp' };
+const bowKeep = { src: 'images/IMG_2565.jpeg' };
+const ornamentPhotos = [
+  { src: 'images/ornaments/met-lace-ivory.webp' },
+  { src: 'images/ornaments/met-lace-burgundy.webp' },
+  { src: 'images/ornaments/met-lace-photo.webp' },
+  { src: 'images/ornaments/ribbon-divider.webp' },
+  { src: 'images/ornaments/floral-divider.webp' },
+  seal,
+];
 const heroSmall = content.hero?.smallSrc ? { src: content.hero.smallSrc } : null;
-const photos = [content.envelope ? bow : null, content.hero, heroSmall, story?.photo, content.footerPhoto, ...(gallery ?? [])].filter(Boolean);
+const photos = [
+  content.envelope ? seal : null,
+  bowKeep,
+  ...ornamentPhotos.filter(photo => photo.src !== seal.src),
+  content.hero, heroSmall, story?.photo, content.footerPhoto, ...(gallery ?? []),
+].filter(Boolean);
 await Promise.all(photos.map(async photo => {
   const file = await stat('public/' + imagePath(photo)).catch(error => {
     if (error.code === 'ENOENT') throw new Error('Missing image: ' + photo.src, { cause: error });
@@ -109,18 +138,24 @@ const html = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${content.sample ? 'Sample wedding invitation. ' : ''}${couple} · ${shortDate} · ${e(content.location)}">
-<meta name="theme-color" content="#faf8f5">
+<meta name="theme-color" content="#f3ebe0">
 <title>${couple} | Wedding</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="site.css">
 <script src="site.js" defer></script>
 </head>
-<body>
+<body class="stationery-site">
 ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" data-event-date="${e(content.date)}">
-  <div class="gate-paper" aria-hidden="true"><div class="gate-flap"><div class="flap-ink"></div></div><div class="gate-fold"></div></div>
+  <div class="gate-paper" aria-hidden="true" data-parallax="lace">
+    <div class="gate-lace-wash"></div>
+    <div class="gate-flap"><div class="flap-ink"></div><div class="flap-lace"></div></div>
+    <div class="gate-fold"></div>
+  </div>
   <p id="gate-title" class="gate-monogram" tabindex="-1" autofocus>${initials}</p>
   <button class="gate-open" type="button" aria-label="${content.music ? 'Open invitation and play music' : 'Open invitation'}">
-    <img class="gate-seal" src="${imagePath(bow)}" alt="">
+    <span class="gate-seal-wrap" data-initials="${firstLetters.join('')}">
+      <img class="gate-seal" src="${imagePath(seal)}" alt="">
+    </span>
   </button>
 </dialog>` : ''}
 <a class="skip-link" href="#main">Skip to content</a>
@@ -134,21 +169,25 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
 </header>
 <main id="main" tabindex="-1">
   <section class="hero" aria-labelledby="couple">
-    ${content.hero ? `<picture>${heroSmall ? `<source media="(max-width: 46rem)" srcset="${imagePath(heroSmall)}">` : ''}${image(content.hero, 'fetchpriority="high"')}</picture>` : ''}
+    ${content.hero ? `<picture data-parallax="hero">${heroSmall ? `<source media="(max-width: 46rem)" srcset="${imagePath(heroSmall)}">` : ''}${image(content.hero, 'fetchpriority="high"')}</picture>` : ''}
+    <div class="hero-ornament" aria-hidden="true"></div>
     <div class="hero-content">
       <p class="eyebrow">We’re getting married</p>
-      <h1 id="couple">${names[0]} <em>&amp;</em> ${names[1]}</h1>
+      <h1 id="couple" class="calligraphy-names">${names[0]} <em>&amp;</em> ${names[1]}</h1>
       <p class="hero-meta"><time datetime="${e(content.date)}">${heroDate}</time><span aria-hidden="true"></span>${e(content.location)}</p>
       ${rsvp ? '<a class="button hero-button" href="#rsvp">Confirm attendance</a>' : ''}
     </div>
     <a class="hero-down" href="#welcome" aria-label="Continue to the invitation">↓</a>
   </section>
   <section id="welcome" class="welcome" aria-labelledby="welcome-heading">
-    <span class="ornament" aria-hidden="true">✧</span>
-    <p class="eyebrow">You’re invited</p>
-    <h2 id="welcome-heading">A weekend to <em>remember.</em></h2>
-    <p class="welcome-copy">${e(content.welcome)}</p>
-    ${content.sample ? '<p class="sample-note">Sample invitation · Wedding details and photos are for demonstration.</p>' : ''}
+    <div class="paper-card" data-reveal>
+      ${ribbonDivider()}
+      <p class="eyebrow">You’re invited</p>
+      <h2 id="welcome-heading">A weekend to <em>remember.</em></h2>
+      ${pearlDivider()}
+      <p class="welcome-copy">${e(content.welcome)}</p>
+      ${content.sample ? '<p class="sample-note">Sample invitation · Wedding details and photos are for demonstration.</p>' : ''}
+    </div>
   </section>
   ${gallery?.length ? section('gallery', 'Glimpse of us', `
     <div class="gallery-grid" aria-label="Wedding photographs">${gallery.map(photo => `<a href="${imagePath(photo)}" data-photo aria-label="View photo: ${e(photo.alt)}">${image(photo)}</a>`).join('')}</div>
@@ -171,24 +210,49 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
     ${story.timeline?.length ? timeline(story.timeline, 'date') : ''}
   </section>` : ''}
   ${schedule?.length ? section('schedule', 'Our special day', `
-    ${ornaments('letter', 'rings', 'coupe', 'disco', 'car')}
+    ${stationery('banquet', 'stationery-art banquet-art')}
+    ${pearlDivider()}
     <p class="section-note">All times are local to the venue (${e(venueTime)}).</p>
-    ${timeline(schedule, 'time')}`, 'schedule', 'Order of events') : ''}
+    ${timeline(schedule, 'time')}`, 'schedule ivory-panel', 'Order of events') : ''}
   ${details ? section('details', 'Event details', `
-    <div class="invitation-card" data-reveal>
-      <p class="event-date"><time datetime="${e(content.date)}">${fullDate}</time></p>
-      <h3>${e(details.venue)}</h3><p>${e(details.address)}</p>
-      <p>${e(details.ceremony)}</p><p>${e(details.reception)}</p>
-      <div class="card-actions">
-        ${details.directionsUrl ? `<a class="button" href="${httpsUrl(details.directionsUrl)}">Open in Google Maps</a>` : ''}
-        ${ics ? '<a class="button" href="wedding.ics" download>Add to calendar</a>' : ''}
+    <div class="details-stationery">
+      ${stationery('villa', 'stationery-art villa-art')}
+      ${gallery?.[1] || story?.photo ? `<figure class="heart-frame" data-reveal style="--heart-photo:url('${imagePath(gallery?.[1] ?? story.photo)}')">
+        <div class="heart-frame-media" role="img" aria-label="${e((gallery?.[1] ?? story.photo).alt)}"></div>
+        <figcaption>${e(details.venue)}</figcaption>
+      </figure>` : ''}
+      <div class="invitation-card" data-reveal>
+        ${floralDivider()}
+        <p class="event-date"><time datetime="${e(content.date)}">${fullDate}</time></p>
+        <h3>${e(details.venue)}</h3><p>${e(details.address)}</p>
+        <p>${e(details.ceremony)}</p><p>${e(details.reception)}</p>
+        <div class="card-actions">
+          ${details.directionsUrl ? `<a class="button" href="${httpsUrl(details.directionsUrl)}">Open in Google Maps</a>` : ''}
+          ${ics ? '<a class="button" href="wedding.ics" download>Add to calendar</a>' : ''}
+        </div>
       </div>
-      ${engraving('estate')}
     </div>`, 'details', 'Celebrate with us') : ''}
   ${details?.dressCode ? section('attire', 'Dress code', `
-    <div class="invitation-card" data-reveal>${ornaments('tux', 'bow', 'gown')}<p class="eyebrow">Black tie / Formal</p><p>${e(details.dressCode)}</p></div>`, 'attire') : ''}
+    <div class="invitation-card" data-reveal>${ornaments('tux', 'bow', 'gown')}${pearlDivider()}<p class="eyebrow">Black tie / Formal</p><p>${e(details.dressCode)}</p></div>`, 'attire') : ''}
+  ${travel?.length || content.airports?.length || content.hotels?.length ? section('travel', 'Travel &amp; accommodations', `
+    ${stationery('coach', 'stationery-art coach-art')}
+    <div class="travel-grid">${(travel ?? []).map(item => `<div>${engraving(item.art)}<h3>${e(item.title)}</h3><p>${e(item.description)}</p>${external(item.url, item.linkLabel ?? 'More information')}</div>`).join('')}</div>
+    ${travelGroup('Airports', content.airports, 'plane')}
+    ${travelGroup('Where to stay', content.hotels, 'estate')}
+    ${details ? `<div class="travel-venue"><h3>${e(details.venue)}</h3><p>${e(details.address)}</p>${external(details.directionsUrl, 'Directions to the venue')}</div>` : ''}`, 'travel burgundy-lace', 'For our guests') : ''}
+  ${localGuide?.length ? section('guide', 'While you’re here', `<div class="guide-grid">${localGuide.map(item => `<article class="dark-card">${engraving(item.art)}<h3>${e(item.title)}</h3><p>${e(item.description)}</p></article>`).join('')}</div>`, 'guide', 'The local guide') : ''}
+  ${receptionMenu?.courses?.length ? section('food-menu', 'Food menu', `
+    ${stationery('banquet', 'stationery-art banquet-art')}
+    <div class="invitation-card" data-reveal><ul class="food-list">${receptionMenu.courses.map(item => `<li>${engraving('plate')}<div><h3>${e(item.title)}</h3><p>${e(item.description)}</p></div></li>`).join('')}</ul>
+    ${receptionMenu.kids?.length ? `<p class="eyebrow">Children’s menu</p><ul class="kids-menu">${receptionMenu.kids.map(item => `<li>${e(item)}</li>`).join('')}</ul>` : ''}</div>`, 'food-menu burgundy-lace', 'At the reception') : ''}
+  ${party?.length ? section('party', 'Our wedding party', `<ul class="party-list">${party.map(person => `<li><h3>${e(person.name)}</h3><p>${e(person.role)}</p></li>`).join('')}</ul>`, 'party') : ''}
+  ${faq?.length ? section('faq', 'Good to know', `<div class="faq-list">${faq.map(item => `<details><summary>${e(item.question)}<span aria-hidden="true"></span></summary><p>${e(item.answer)}</p></details>`).join('')}</div>`, 'faq ivory-panel', 'Frequently asked questions') : ''}
+  ${registry && (registry.message || registry.links?.length) ? section('registry', 'Wedding gift <em>registry</em>', `${ornaments('gifts')}${ribbonDivider()}<div class="invitation-card" data-reveal><p>${e(registry.message)}</p>${(registry.links ?? []).map(link => external(link.url, link.label)).join(' ')}
+    ${content.sample && !registry.links?.length ? '<details class="registry-preview"><summary class="button">View our registry</summary><p>Sample registry. Gift links will appear here when available.</p></details>' : ''}
+    </div>`, 'registry', 'With gratitude') : ''}
   ${rsvp ? section('rsvp', 'A seat <em>awaits for you</em>', `
-    ${ornaments('letter', 'quill', 'bow')}
+    ${stationery('heart-locket', 'stationery-art locket-art')}
+    ${pearlDivider()}
     <div class="invitation-card" data-reveal>
       ${!rsvpUrl ? '<p class="rsvp-status">RSVP is not open yet. When it opens, you’ll find the RSVP link here.</p>' : ''}
       ${rsvp.deadline ? `<p>${rsvpUrl ? 'Please respond by' : 'Planned RSVP deadline:'} <time datetime="${e(rsvp.deadline)}">${dateLabel(rsvp.deadline, { dateStyle: 'long' })}</time>.</p>` : ''}
@@ -210,23 +274,7 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
         <button type="submit" class="button">Preview RSVP</button>
         <p class="rsvp-confirmation" role="status" hidden></p>
       </form>` : ''}
-      ${engraving('estate')}
-    </div>`, 'rsvp', 'Kindly reply') : ''}
-  ${travel?.length || content.airports?.length || content.hotels?.length ? section('travel', 'Travel &amp; accommodations', `
-    <div class="travel-grid">${(travel ?? []).map(item => `<div>${engraving(item.art)}<h3>${e(item.title)}</h3><p>${e(item.description)}</p>${external(item.url, item.linkLabel ?? 'More information')}</div>`).join('')}</div>
-    ${travelGroup('Airports', content.airports, 'plane')}
-    ${travelGroup('Where to stay', content.hotels, 'estate')}
-    ${details ? `<div class="travel-venue"><h3>${e(details.venue)}</h3><p>${e(details.address)}</p>${external(details.directionsUrl, 'Directions to the venue')}</div>` : ''}`, 'travel', 'For our guests') : ''}
-  ${localGuide?.length ? section('guide', 'While you’re here', `<div class="guide-grid">${localGuide.map(item => `<article class="dark-card">${engraving(item.art)}<h3>${e(item.title)}</h3><p>${e(item.description)}</p></article>`).join('')}</div>`, 'guide', 'The local guide') : ''}
-  ${receptionMenu?.courses?.length ? section('food-menu', 'Food menu', `
-    ${ornaments('table')}
-    <div class="invitation-card" data-reveal><ul class="food-list">${receptionMenu.courses.map(item => `<li>${engraving('plate')}<div><h3>${e(item.title)}</h3><p>${e(item.description)}</p></div></li>`).join('')}</ul>
-    ${receptionMenu.kids?.length ? `<p class="eyebrow">Children’s menu</p><ul class="kids-menu">${receptionMenu.kids.map(item => `<li>${e(item)}</li>`).join('')}</ul>` : ''}</div>`, 'food-menu', 'At the reception') : ''}
-  ${party?.length ? section('party', 'Our wedding party', `<ul class="party-list">${party.map(person => `<li><h3>${e(person.name)}</h3><p>${e(person.role)}</p></li>`).join('')}</ul>`, 'party') : ''}
-  ${faq?.length ? section('faq', 'Good to know', `<div class="faq-list">${faq.map(item => `<details><summary>${e(item.question)}<span aria-hidden="true"></span></summary><p>${e(item.answer)}</p></details>`).join('')}</div>`, 'faq', 'Frequently asked questions') : ''}
-  ${registry && (registry.message || registry.links?.length) ? section('registry', 'Wedding gift <em>registry</em>', `${ornaments('gifts')}<div class="invitation-card" data-reveal><p>${e(registry.message)}</p>${(registry.links ?? []).map(link => external(link.url, link.label)).join(' ')}
-    ${content.sample && !registry.links?.length ? '<details class="registry-preview"><summary class="button">View our registry</summary><p>Sample registry. Gift links will appear here when available.</p></details>' : ''}
-    </div>`, 'registry') : ''}
+    </div>`, 'rsvp burgundy-lace', 'Kindly reply') : ''}
 </main>
 <footer class="footer">
   ${content.footerPhoto ? `<figure class="footer-photo">${image(content.footerPhoto)}</figure>` : ''}

@@ -15,21 +15,37 @@
   font-weight: 100 1000;
   font-display: swap;
 }
+@font-face {
+  font-family: Great Vibes;
+  src: url(fonts/great-vibes.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
 
 :root {
   color-scheme: light;
-  --paper: #faf8f5;
-  --cream: #eee9e2;
-  --ink: #171717;
-  --muted: #5c5752;
-  --wine: #51433a;
-  --olive: #181716;
-  --line: #d8d4ce;
-  --white: #fffaf5;
+  --paper: #f3ebe0;
+  --cream: #ebe0d2;
+  --champagne: #d9c7b0;
+  --ink: #2a211f;
+  --muted: #6a5a55;
+  --wine: #6e2c3b;
+  --wine-deep: #4f1f2c;
+  --olive: #2a211f;
+  --line: #d5c4b4;
+  --white: #fffaf3;
+  --gold: #8a6f5c;
   --serif: "Instrument Serif", Georgia, serif;
+  --script: "Great Vibes", "Instrument Serif", cursive;
   --sans: "DM Sans", system-ui, sans-serif;
   --wrap: 64rem;
   --section-space: clamp(4.2rem, 8vw, 8rem);
+  --lace-ivory: url("images/ornaments/met-lace-ivory.webp");
+  --lace-burgundy: url("images/ornaments/met-lace-burgundy.webp");
+  --lace-photo: url("images/ornaments/met-lace-photo.webp");
+  --paper-grain: radial-gradient(ellipse at 18% 12%, #9b796612 0, transparent 55%),
+    radial-gradient(ellipse at 82% 78%, #6e2c3b08 0, transparent 50%),
+    repeating-linear-gradient(118deg, #6d4b3508 0 1px, transparent 1px 5px);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -304,6 +320,11 @@ dialog::backdrop { background: #13120fdf; }
 
 .travel-group { margin: 2.5rem auto 0; text-align: center; }
 .travel-group ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; padding: 0; }
+.travel-group ul:has(> :nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 28rem;
+  margin-inline: auto;
+}
 .travel-group li { border-top: 1px solid var(--line); padding: .8rem 0 0; }
 .travel-group .engraving { width: 4rem; margin-inline: auto; }
 .travel-group h4 { font: 1.7rem/1.1 var(--serif); margin: .5rem 0; }
@@ -389,8 +410,10 @@ dialog::backdrop { background: #13120fdf; }
 .registry-preview { margin-top: 1rem; }
 .registry-preview summary { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
-  .opening .gate-seal { animation: none; }
-  .gate-open:hover .gate-seal, .gate-open:active .gate-seal, .opening .gate-flap, .opening .gate-fold { transform: none; }
+  .opening .gate-seal, .opening .gate-seal-wrap { animation: none; }
+  .gate-open:hover .gate-seal, .gate-open:active .gate-seal,
+  .gate-open:hover .gate-seal-wrap, .gate-open:active .gate-seal-wrap,
+  .opening .gate-flap, .opening .gate-fold { transform: none; }
 }
 @media (min-width: 46.001rem) {
   .gallery-grid a { flex: 0 0 36%; }
@@ -403,3 +426,218 @@ dialog::backdrop { background: #13120fdf; }
 @keyframes timeline-art { from { translate: 12px 0; opacity: 0; } to { translate: 0 0; opacity: 1; } }
 
 .travel-venue { margin-top: 2.4rem; text-align: center; }
+
+/* Heirloom stationery craft — Met lace, FreeSVG ribbon, original drawings */
+body.stationery-site {
+  background-color: var(--paper);
+  background-image: var(--paper-grain);
+}
+#invitation-gate, #invitation-gate::backdrop { background-color: #efe4d6; }
+.gate-lace-wash {
+  position: absolute; inset: 0;
+  background: var(--lace-photo) center top / min(100%, 46rem) auto no-repeat;
+  opacity: .18; mix-blend-mode: multiply; pointer-events: none;
+}
+.flap-ink {
+  background-image: var(--lace-burgundy), var(--paper-grain), linear-gradient(145deg, #fffcf5, #e4d4c2);
+  background-size: 220px 56px, auto, auto;
+  background-repeat: repeat-x, repeat, no-repeat;
+  background-position: center 12%, 0 0, 0 0;
+  background-blend-mode: multiply, normal, normal;
+}
+.flap-lace {
+  position: absolute; inset: auto 0 8% 0; height: 52px; pointer-events: none;
+  background: var(--lace-burgundy) center / 200px 52px repeat-x;
+  opacity: .55; mix-blend-mode: multiply;
+  clip-path: polygon(0 40%, 50% 100%, 100% 40%, 100% 100%, 0 100%);
+}
+.gate-fold {
+  background-image: var(--paper-grain), linear-gradient(34deg, #d7c5b2, #faf4ec 52%, #e6d7c6);
+}
+.gate-flap::after {
+  background: #fffdf8;
+  filter: drop-shadow(0 2px 2px #7a655336);
+}
+.gate-monogram {
+  color: var(--wine-deep);
+  font-family: var(--script);
+  font-style: normal;
+  font-size: clamp(4.2rem, 14vw, 7.2rem);
+  letter-spacing: .02em;
+  text-shadow: 1px 1px #fffaf5, -1px -1px #d1c4b3;
+}
+.gate-seal-wrap {
+  position: absolute; top: 56%; left: 50%; translate: -50% -30%;
+  width: min(11.5rem, 46vw, 34svh); aspect-ratio: 1;
+  filter: drop-shadow(0 10px 18px #4f1f2c55);
+}
+.gate-seal {
+  position: static; translate: none; width: 100%;
+  mix-blend-mode: normal; filter: none;
+}
+.gate-open:hover .gate-seal-wrap { transform: translateY(-5px) rotate(-1deg); }
+.gate-open:active .gate-seal-wrap { transform: scale(.97); }
+.opening .gate-seal-wrap { animation: bow-release .48s both; }
+
+.hero::before {
+  content: ""; position: absolute; inset: clamp(.7rem, 3vw, 2rem);
+  pointer-events: none; border: 1px solid #fffaf58c;
+  outline: 1px solid #fffaf53b; outline-offset: 5px; z-index: 1;
+}
+.hero-ornament {
+  position: absolute; inset: 0 0 auto; height: 64px; z-index: 1; pointer-events: none;
+  background: var(--lace-ivory) center top / 180px 56px repeat-x;
+  opacity: .35; mix-blend-mode: soft-light;
+}
+.hero-content { position: relative; z-index: 1; }
+.calligraphy-names {
+  font-family: var(--script);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: .01em;
+}
+.calligraphy-names em { font-family: var(--script); font-size: .72em; }
+
+.welcome { padding: clamp(2.4rem, 6vw, 5rem) 1.2rem; }
+.paper-card {
+  width: min(36rem, 100%);
+  margin: 0 auto;
+  padding: clamp(1.6rem, 5vw, 3rem) clamp(1.2rem, 4vw, 2.4rem);
+  background: linear-gradient(180deg, #fffdf8, #f6eee4);
+  border: 1px solid #cbb39a88;
+  box-shadow: 0 18px 40px #6b483518, inset 0 0 0 1px #fffaf580;
+  text-align: center;
+}
+.ribbon-divider, .floral-divider, .pearl-divider {
+  display: flex; justify-content: center; margin: .35rem auto 1rem;
+}
+.ribbon-divider {
+  width: min(16rem, 78vw); height: 3.2rem; margin-inline: auto;
+  background: url("images/ornaments/ribbon-divider.webp") center / contain no-repeat;
+  opacity: .9;
+}
+.floral-divider {
+  width: min(12rem, 62vw); height: 4.8rem; margin-inline: auto;
+  background: url("images/ornaments/floral-divider.webp") center / contain no-repeat;
+  opacity: .88;
+}
+.pearl-divider-art { width: min(16rem, 80vw); height: 2.2rem; color: var(--gold); }
+.stationery-art {
+  display: block; width: min(14rem, 70vw); margin: 0 auto 1rem;
+  aspect-ratio: 5 / 3; fill: none; stroke: currentColor; color: var(--wine);
+}
+.locket-art { width: min(5.5rem, 28vw); aspect-ratio: 1; color: #f4e6d8; }
+.coach-art, .banquet-art, .villa-art { color: inherit; opacity: .92; }
+
+.burgundy-lace {
+  position: relative; isolation: isolate;
+  background-color: var(--wine); color: var(--white);
+  padding-block: calc(var(--section-space) + 1.8rem);
+}
+.burgundy-lace::before, .burgundy-lace::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 58px;
+  background: var(--lace-ivory) center / 200px 58px repeat-x;
+  pointer-events: none; opacity: .82; z-index: 0;
+}
+.burgundy-lace::before { top: 0; }
+.burgundy-lace::after { bottom: 0; transform: rotate(180deg); }
+.burgundy-lace > .wrap { position: relative; z-index: 1; }
+.burgundy-lace .section-note,
+.burgundy-lace .travel-group p,
+.burgundy-lace .travel-grid p { color: #f3e4d8cc; }
+.burgundy-lace .travel-group li,
+.burgundy-lace .travel-grid > div { border-color: #fffaf555; }
+.burgundy-lace a { color: inherit; }
+.ivory-panel { background: linear-gradient(180deg, #f7efe5, #efe4d6); }
+.lace-panel {
+  max-width: 40rem; margin: 0 auto;
+  padding: clamp(1.4rem, 4vw, 2.6rem) .8rem;
+  border: 1px solid #fffaf580;
+  outline: 1px solid #fffaf540;
+  outline-offset: -7px;
+}
+.countdown-grid { border-color: #fffaf582; }
+.invitation-card {
+  border-color: var(--gold);
+  outline-color: #8a6f5c55;
+  background: linear-gradient(180deg, #fffdf9ee, #f4ebe1ee);
+}
+.burgundy-lace .invitation-card {
+  background: transparent;
+  border-color: #fffaf5a0;
+  outline-color: #fffaf54a;
+  color: var(--white);
+}
+.burgundy-lace .invitation-card .eyebrow { color: #f4e6d8; }
+.rsvp-status, .rsvp-form fieldset { border-color: #fffaf580; }
+.rsvp-form input[type="radio"] { accent-color: #f8e8d7; }
+.rsvp-form button { background: var(--paper); color: var(--wine-deep); }
+.rsvp-form button:hover { background: #eadcc9; color: var(--wine-deep); }
+.guide .dark-card { background-color: var(--wine-deep); }
+.section h2 em, .welcome h2 em, .registry h2 em, .rsvp h2 em { font-weight: 400; color: inherit; }
+.welcome h2 em { color: var(--wine); font-style: italic; }
+
+.details-stationery { text-align: center; }
+.heart-frame {
+  width: min(22rem, 86vw);
+  margin: 1rem auto 1.8rem;
+}
+.heart-frame-media {
+  aspect-ratio: 1 / 1.08;
+  overflow: hidden;
+  clip-path: polygon(50% 92%, 12% 58%, 4% 30%, 18% 8%, 38% 8%, 50% 24%, 62% 8%, 82% 8%, 96% 30%, 88% 58%);
+  border-radius: 48% 48% 44% 44%;
+  box-shadow: 0 0 0 1px #c9ae9688, 0 14px 28px #6e2c3b22;
+  position: relative;
+  background: center / cover no-repeat var(--heart-photo, var(--cream));
+  filter: grayscale(.15) contrast(1.05);
+}
+.heart-frame-media::after {
+  content: ""; position: absolute; inset: 0;
+  box-shadow: inset 0 0 0 10px #f3ebe0aa;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--lace-burgundy) center bottom / 140% auto no-repeat;
+  opacity: .28; mix-blend-mode: multiply;
+  filter: none;
+}
+.heart-frame figcaption {
+  margin-top: .85rem;
+  font-family: var(--script);
+  font-size: 1.55rem;
+  color: var(--wine);
+}
+.story-photo img, .footer-photo img { outline: 1px solid #9f877877; outline-offset: 5px; }
+.gallery-grid a {
+  padding: .6rem .6rem .95rem;
+  box-shadow: 0 5px 14px #6b483514;
+  background: linear-gradient(180deg, #fffdf8, #f3ebe1);
+  border-color: #cbb39a77;
+}
+.header-rsvp, .button:hover { border-color: var(--wine); }
+.button:hover { background: var(--wine); }
+.monogram { font-family: var(--script); font-size: 2.15rem; }
+.monogram i { color: var(--wine); font-style: normal; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .invitation-revealed .hero::before { animation: heirloom-frame 1.4s .2s both; }
+  .invitation-revealed .paper-card { animation: heirloom-print 1s .2s both; }
+  .section h2.in-view { animation: heirloom-print .85s cubic-bezier(.2,.65,.25,1) both; }
+  .schedule-list li.in-view .engraving { animation: heirloom-ink .8s .15s both; }
+  .heart-frame.in-view { animation: heirloom-print .9s .1s both; }
+  .gallery-grid a { transition: box-shadow .25s ease, transform .25s ease; }
+  .gallery-grid a:hover { box-shadow: 0 8px 22px #6b48352b; transform: translateY(-2px); }
+  [data-parallax] { will-change: transform; }
+}
+@keyframes heirloom-frame { from { opacity: 0; } to { opacity: 1; } }
+@keyframes heirloom-print { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+@keyframes heirloom-ink { from { opacity: 0; translate: 8px 0; scale: .94; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@media (max-width: 24rem) {
+  .lace-panel { width: calc(100% - 1.2rem); }
+  .countdown-grid span { letter-spacing: .04em; }
+  .gate-seal-wrap { width: min(9.8rem, 52vw); }
+}
+@media (max-width: 46rem) {
+  .paper-card { padding-inline: 1.1rem; }
+  .stationery-art { width: min(12rem, 78vw); }
+}

@@ -227,3 +227,22 @@ if ('IntersectionObserver' in window && !motion.matches) {
   }, { threshold: 0.18 });
   document.querySelectorAll('[data-reveal]').forEach(element => observer.observe(element));
 }
+
+if (!motion.matches) {
+  const parallaxNodes = [...document.querySelectorAll('[data-parallax]')];
+  if (parallaxNodes.length) {
+    let frame = 0;
+    const updateParallax = () => {
+      frame = 0;
+      const y = window.scrollY || 0;
+      for (const node of parallaxNodes) {
+        const depth = node.dataset.parallax === 'hero' ? 0.12 : 0.06;
+        node.style.transform = `translate3d(0, ${y * depth * -0.35}px, 0)`;
+      }
+    };
+    window.addEventListener('scroll', () => {
+      if (frame) return;
+      frame = requestAnimationFrame(updateParallax);
+    }, { passive: true });
+  }
+}
