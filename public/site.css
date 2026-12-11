@@ -879,3 +879,9 @@ body.stationery-site {background-color:var(--paper);background-image:var(--pearl
 .stationery-site .button:hover,.stationery-site .rsvp-form button:hover {background:#84601e;color:#fffdf4;}
 .stationery-site .rsvp-form input,.stationery-site .rsvp-form select,.stationery-site .rsvp-form textarea {background:#fffaf0;border-color:#c6a45b;}
 .stationery-site .gallery-grid a {background:#fffaf0;border-color:#c6a45b;}
+
+/* Stronger golden satin across every content section. */
+body.stationery-site {--gold-satin:linear-gradient(135deg,#d5ad48 0%,#f3d77f 15%,#fff3bd 28%,#e2bc59 43%,#f8df91 60%,#fff4c5 75%,#d8b04d 100%);background:var(--gold-satin);}
+body.stationery-site main > section:not(.hero),body.stationery-site .header,body.stationery-site footer {background:var(--gold-satin) !important;color:#49391d;}
+body.stationery-site main > section:not(.hero) > .wrap {background-color:transparent;}
+body.stationery-site .invitation-card {background:#fff8e2 !important;}
