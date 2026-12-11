@@ -257,7 +257,7 @@ dialog::backdrop { background: #13120fdf; }
 .countdown-grid span { font-size: clamp(.58rem, 1.8vw, .72rem); text-transform: uppercase; letter-spacing: .12em; }
 .countdown-grid div + div { border-left: 1px solid #fffaf569; }
 .story { padding-block: var(--section-space); }
-.story-photo img { filter: grayscale(1); }
+.story-photo img { filter: none; }
 .story .schedule-list { grid-column: 1 / -1; width: 100%; margin-top: .4rem; }
 .schedule { background: var(--cream); }
 .schedule-list { list-style: none; }
