@@ -23,6 +23,21 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Check out sanitized TikTok demo
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: tiktok-demo
+          path: _demo-source
+          persist-credentials: false
+      - name: Build demo at /demo/
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          cd _demo-source
+          npm run build
+          cd ..
+          mkdir -p dist/demo
+          cp -a _demo-source/dist/. dist/demo/
       - name: Upload built site
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
