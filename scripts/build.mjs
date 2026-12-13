@@ -223,7 +223,7 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
         <p class="event-date"><time datetime="${e(content.date)}">${fullDate}</time></p>
         <p class="eyebrow">The Ceremony</p>
         <h3>${e(details.ceremonyVenue)}</h3><p>${e(details.ceremonyAddress)}</p>
-        <p>4:00 PM</p>
+        <p>${e(details.ceremony)}</p>
         ${details.ceremonyDirectionsUrl ? `<a class="button" href="${httpsUrl(details.ceremonyDirectionsUrl)}">Get directions</a>` : `<p class="eyebrow">Sample venue · Directions provided on real invitations</p>`}
       </div>
       <div class="invitation-card" data-reveal>
