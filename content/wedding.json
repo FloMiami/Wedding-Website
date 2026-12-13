@@ -1,63 +1,43 @@
 {
   "sample": true,
   "couple": [
-    "Alexandro Daniel",
-    "Leidy Sandra"
+    "Elena",
+    "Julian"
   ],
-  "date": "2028-06-09",
-  "timeZone": "America/Chicago",
-  "location": "Alsip, Illinois",
+  "date": "2028-10-14",
+  "timeZone": "America/New_York",
+  "location": "Hudson Valley, New York",
   "welcome": "The best moments are the ones we share. We can’t wait to gather our favorite people for a weekend of good food, good wine, and dancing under the stars.",
   "hero": {
-    "src": "A7763E1B-0660-4139-816C-4C136FF8ABF8.png",
-    "alt": "Alex and Leidy with their daughter in warm sunlight beside a vintage car"
+    "src": "images/formal-hero.webp",
+    "smallSrc": "images/formal-hero-small.webp",
+    "alt": "A fictional couple in elegant black-tie attire"
   },
   "story": {
     "title": "Our Love Story",
     "paragraphs": [
-      "Our story began at Dominican University, where I was studying Nursing and Alex was studying Information Technology. One day, Alex was in the hallway of the university dorms with one of my friends, and she introduced us to each other. Little did we know that this simple introduction would change our lives forever.",
-      "From that day on, he would walk me to class, and we would always sit next to each other in the class we shared. Almost a year after we first met, Alex finally asked me out on a date.",
-      "Our first date was at the Shedd Aquarium in Chicago, and just a month later, Alex asked me to be his girlfriend. Of course, I said yes! We’ve been inseparable ever since.",
-      "After three years of dating, Alex got down on one knee and asked me to marry him in December 2025. Almost a year later, we welcomed our beautiful baby girl into the world, making our story even more special and turning the two of us into a family of three.",
-      "We are beyond excited to become husband and wife, watch our little family grow, and spend a lifetime creating unforgettable memories together.",
-      "Our forever is just beginning, we can’t wait to share this special moment with each of you."
+      "Our story began on a crisp autumn afternoon at a little bookstore. A chance conversation about our favorite novels turned into coffee, long walks, and a friendship neither of us could have imagined.",
+      "Our first date was a candlelit dinner, and we spent hours talking as though we had known each other forever. From that evening on, every ordinary moment felt a little more extraordinary.",
+      "Years of adventures, laughter, and quiet Sunday mornings later, Julian asked Elena to marry him beneath the stars. It was the easiest yes of our lives.",
+      "Now we cannot wait to begin our next chapter surrounded by the people we love most."
     ],
     "photo": {
-      "src": "images/IMG_5665.jpeg",
-      "alt": "Alex and Leidy at their Dominican University graduation"
+      "src": "images/hero.webp",
+      "alt": "A fictional couple sharing a romantic moment"
     }
   },
   "details": {
-    "venue": "Beau Château Banquets & Events",
-    "address": "11535 S Cicero Ave, Alsip, IL 60803",
-    "ceremony": "Ceremony at 4:00 PM at Holy Name Cathedral.",
-    "reception": "Reception from 6:00 PM to midnight.",
+    "venue": "The Lantern Conservatory",
+    "address": "Hudson Valley, New York · Sample venue",
+    "ceremony": "Ceremony at 4:30 PM at Rosewood Chapel.",
+    "reception": "Reception from 6:30 PM to 11:00 PM.",
     "dressCode": "Black tie. We invite guests to wear a tuxedo or an evening gown.",
-    "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Beau+Chateau%2C+11535+S+Cicero+Ave%2C+Alsip%2C+IL+60803",
-    "ceremonyVenue": "Holy Name Cathedral",
-    "ceremonyAddress": "730 N Wabash Ave, Chicago, IL 60611",
-    "ceremonyDirectionsUrl": "https://www.google.com/maps/search/?api=1&query=Holy+Name+Cathedral+730+N+Wabash+Ave+Chicago"
+    "directionsUrl": "",
+    "ceremonyVenue": "Rosewood Chapel",
+    "ceremonyAddress": "Hudson Valley, New York · Sample venue",
+    "ceremonyDirectionsUrl": ""
   },
-  "schedule": [
-    {
-      "time": "4:00 PM",
-      "title": "The ceremony",
-      "description": "Join us as we exchange vows at Holy Name Cathedral.",
-      "art": "rings"
-    },
-    {
-      "time": "6:00 PM",
-      "title": "The reception",
-      "description": "Celebrate with us at Beau Château.",
-      "art": "coupe"
-    },
-    {
-      "time": "12:00 AM",
-      "title": "Reception concludes",
-      "description": "Thank you for celebrating with us.",
-      "art": "car"
-    }
-  ],
+  "schedule": [],
   "gallery": [
     {
       "src": "images/hands.webp",
@@ -72,27 +52,27 @@
       "alt": "White calla lilies rest on pale linen"
     },
     {
-      "src": "images/IMG_2802.jpeg",
-      "alt": "A favorite memory of Alex and Leidy"
+      "src": "images/elevator-portrait.webp",
+      "alt": "A fictional couple in an ornate elevator"
     },
     {
-      "src": "images/FFE622C3-E69F-439A-859C-C039A228F255.jpeg",
-      "alt": "A favorite memory of Alex and Leidy"
+      "src": "images/olive-grove.webp",
+      "alt": "A romantic grove in soft evening light"
     }
   ],
   "travel": [
     {
       "title": "Plan your trip",
-      "description": "The ceremony is in downtown Chicago and the reception is in Alsip. Allow extra time for travel between venues."
+      "description": "Allow plenty of time to travel between the ceremony and reception."
     }
   ],
   "party": [
     {
-      "name": "Laura",
+      "name": "Amelia",
       "role": "Maid of honor"
     },
     {
-      "name": "Mauro",
+      "name": "Oliver",
       "role": "Best man"
     }
   ],
@@ -103,11 +83,11 @@
     },
     {
       "question": "When should I arrive?",
-      "answer": "The ceremony begins at 4:00 PM at Holy Name Cathedral. The reception begins at 6:00 PM at Beau Château."
+      "answer": "The ceremony begins at 4:30 PM, followed by the reception at 6:30 PM."
     },
     {
       "question": "Is there parking at the venue?",
-      "answer": "Yes, complimentary parking is available on site."
+      "answer": "Parking details will be included with your invitation."
     },
     {
       "question": "Can I bring a plus-one?",
@@ -119,33 +99,22 @@
     "links": []
   },
   "rsvp": {
-    "deadline": null,
+    "deadline": "2028-09-14",
     "providerUrl": "",
     "demo": true
   },
   "contact": {
-    "message": "Contact details will be shared with your invitation.",
+    "message": "This is a sample invitation.",
     "email": ""
   },
   "envelope": true,
   "music": true,
   "event": {
-    "start": "2028-06-09T16:00:00-05:00",
-    "end": "2028-06-10T00:00:00-05:00",
+    "start": "2028-10-14T16:30:00-04:00",
+    "end": "2028-10-14T23:00:00-04:00",
     "countdown": true
   },
-  "localGuide": [
-    {
-      "title": "Getting around",
-      "description": "Arrange a rideshare or private transfer ahead of time, especially for the return trip.",
-      "art": "car"
-    },
-    {
-      "title": "While you’re here",
-      "description": "Try a walk through the nearby forest preserves or spend a day exploring Chicago’s museums and lakefront.",
-      "art": "estate"
-    }
-  ],
+  "localGuide": [],
   "receptionMenu": {
     "courses": [
       {
@@ -171,28 +140,6 @@
     "src": "images/elevator-portrait.webp",
     "alt": "The couple kisses in the doorway of a wrought-iron elevator"
   },
-  "airports": [
-    {
-      "name": "Chicago Midway (MDW)",
-      "note": "The closer of Chicago’s two major airports to Alsip."
-    },
-    {
-      "name": "Chicago O’Hare (ORD)",
-      "note": "A larger hub with more flight options. Allow extra travel time."
-    }
-  ],
-  "hotels": [
-    {
-      "name": "Alsip",
-      "note": "Start here for a stay close to the venue."
-    },
-    {
-      "name": "Oak Lawn",
-      "note": "A nearby option with restaurants and shops."
-    },
-    {
-      "name": "Tinley Park",
-      "note": "Another convenient base in the southwest suburbs."
-    }
-  ]
+  "airports": [],
+  "hotels": []
 }

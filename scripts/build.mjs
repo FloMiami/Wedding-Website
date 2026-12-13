@@ -36,7 +36,7 @@ const initials = firstLetters.join(' <i>&amp;</i> ');
 const monogramLabel = firstLetters.join(' &amp; ') + ', ' + couple + ' home';
 
 function imagePath(photo) {
-  if (photo.src !== 'A7763E1B-0660-4139-816C-4C136FF8ABF8.png' && !/^images\/(?:ornaments\/)?[\w-]+\.(avif|webp|jpg|jpeg|png)$/i.test(photo.src)) {
+  if (!/^images\/(?:ornaments\/)?[\w-]+\.(avif|webp|jpg|jpeg|png)$/i.test(photo.src)) {
     throw new Error('Photo paths must point to an image inside public/images');
   }
   return e(photo.src);
@@ -100,7 +100,7 @@ const venueTime = schedule?.length ? new Intl.DateTimeFormat('en-US', {
 const email = contact?.email || '';
 if (email && !/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email)) throw new Error('Invalid contact email');
 
-const seal = { src: 'images/ornaments/wax-seal-al.webp' };
+const seal = { src: 'images/ornaments/wax-seal.webp' };
 const envelopeClosed = { src: 'images/ornaments/envelope-closed.webp' };
 const envelopeTulle = { src: 'images/ornaments/envelope-tulle.webp' };
 const laceBorder = { src: 'images/ornaments/lace-border.webp' };
@@ -109,7 +109,7 @@ const flapLower = { src: 'images/ornaments/flap-lower-photo.webp' };
 const silkLeft = { src: 'images/ornaments/silk-left.webp' };
 const silkRight = { src: 'images/ornaments/silk-right.webp' };
 const envelopeLiner = { src: 'images/ornaments/envelope-liner.webp' };
-const bowKeep = { src: 'images/IMG_2565.jpeg' };
+const bowKeep = { src: 'images/ornaments/ribbon-divider.webp' };
 const ornamentPhotos = [
   envelopeClosed,
   envelopeTulle,
@@ -168,13 +168,12 @@ const html = `<!doctype html>
 <meta name="theme-color" content="#f3ebe0">
 <title>${couple} | Wedding</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=20261211-graduation">
+<link rel="stylesheet" href="site.css?v=tiktok-demo-1">
 <script src="site.js?v=20261211-canva" defer></script>
 </head>
 <body class="stationery-site">
 ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" data-event-date="${e(content.date)}" data-open-ms="1650">
   <div class="gate-stage" aria-hidden="true">
-    <video class="canva-video" src="download.MOV#t=0.001" muted playsinline preload="auto"></video>
     <div class="gate-art">
       <div class="gate-stationery">
         <p class="gate-invite-kicker">You’re invited</p>
@@ -190,7 +189,7 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
   </div>
   <p id="gate-title" class="gate-monogram" tabindex="-1" autofocus>${initials}</p>
   <button class="gate-open" type="button" aria-label="${content.music ? 'Open invitation and play music' : 'Open invitation'}">
-    <span class="canva-tap">Tap to open</span><span class="cover-stars" aria-hidden="true"><span class="cover-star" style="--x:8%;--y:6%;--delay:0s;--size:8px">✦</span><span class="cover-star" style="--x:45%;--y:29%;--delay:-0.47s;--size:11px">✦</span><span class="cover-star" style="--x:82%;--y:52%;--delay:-0.94s;--size:14px">✦</span><span class="cover-star" style="--x:34%;--y:75%;--delay:-1.41s;--size:17px">✦</span><span class="cover-star" style="--x:71%;--y:10%;--delay:-1.88s;--size:8px">✦</span><span class="cover-star" style="--x:23%;--y:33%;--delay:-2.3499999999999996s;--size:11px">✦</span><span class="cover-star" style="--x:60%;--y:56%;--delay:-2.82s;--size:14px">✦</span><span class="cover-star" style="--x:12%;--y:79%;--delay:-3.29s;--size:17px">✦</span><span class="cover-star" style="--x:49%;--y:14%;--delay:-3.76s;--size:8px">✦</span><span class="cover-star" style="--x:86%;--y:37%;--delay:-4.2299999999999995s;--size:11px">✦</span><span class="cover-star" style="--x:38%;--y:60%;--delay:-4.699999999999999s;--size:14px">✦</span><span class="cover-star" style="--x:75%;--y:83%;--delay:-5.17s;--size:17px">✦</span><span class="cover-star" style="--x:27%;--y:18%;--delay:-5.64s;--size:8px">✦</span><span class="cover-star" style="--x:64%;--y:41%;--delay:-6.109999999999999s;--size:11px">✦</span><span class="cover-star" style="--x:16%;--y:64%;--delay:-6.58s;--size:14px">✦</span><span class="cover-star" style="--x:53%;--y:87%;--delay:-7.05s;--size:17px">✦</span><span class="cover-star" style="--x:90%;--y:22%;--delay:-7.52s;--size:8px">✦</span><span class="cover-star" style="--x:42%;--y:45%;--delay:-7.989999999999999s;--size:11px">✦</span></span><span class="gate-cover-copy"><span class="gate-cover-title">The Wedding Invitation</span><span class="gate-cover-emblem">AL</span><span class="gate-cover-names">${names[0]} &amp; ${names[1]}</span><span class="gate-cover-rule">──── ✦ ────</span><span class="gate-cover-tap">Tap to turn the page</span></span>
+    <span class="cover-stars" aria-hidden="true"><span class="cover-star" style="--x:8%;--y:6%;--delay:0s;--size:8px">✦</span><span class="cover-star" style="--x:45%;--y:29%;--delay:-0.47s;--size:11px">✦</span><span class="cover-star" style="--x:82%;--y:52%;--delay:-0.94s;--size:14px">✦</span><span class="cover-star" style="--x:34%;--y:75%;--delay:-1.41s;--size:17px">✦</span><span class="cover-star" style="--x:71%;--y:10%;--delay:-1.88s;--size:8px">✦</span><span class="cover-star" style="--x:23%;--y:33%;--delay:-2.3499999999999996s;--size:11px">✦</span><span class="cover-star" style="--x:60%;--y:56%;--delay:-2.82s;--size:14px">✦</span><span class="cover-star" style="--x:12%;--y:79%;--delay:-3.29s;--size:17px">✦</span><span class="cover-star" style="--x:49%;--y:14%;--delay:-3.76s;--size:8px">✦</span><span class="cover-star" style="--x:86%;--y:37%;--delay:-4.2299999999999995s;--size:11px">✦</span><span class="cover-star" style="--x:38%;--y:60%;--delay:-4.699999999999999s;--size:14px">✦</span><span class="cover-star" style="--x:75%;--y:83%;--delay:-5.17s;--size:17px">✦</span><span class="cover-star" style="--x:27%;--y:18%;--delay:-5.64s;--size:8px">✦</span><span class="cover-star" style="--x:64%;--y:41%;--delay:-6.109999999999999s;--size:11px">✦</span><span class="cover-star" style="--x:16%;--y:64%;--delay:-6.58s;--size:14px">✦</span><span class="cover-star" style="--x:53%;--y:87%;--delay:-7.05s;--size:17px">✦</span><span class="cover-star" style="--x:90%;--y:22%;--delay:-7.52s;--size:8px">✦</span><span class="cover-star" style="--x:42%;--y:45%;--delay:-7.989999999999999s;--size:11px">✦</span></span><span class="gate-cover-copy"><span class="gate-cover-title">The Wedding Invitation</span><span class="gate-cover-emblem">${firstLetters.join("")}</span><span class="gate-cover-names">${names[0]} &amp; ${names[1]}</span><span class="gate-cover-rule">──── ✦ ────</span><span class="gate-cover-tap">Tap to turn the page</span></span>
     <span class="gate-seal-wrap">
       <img class="gate-seal" src="${imagePath(seal)}" alt="" decoding="async" fetchpriority="high">
     </span>
@@ -220,15 +219,15 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
   ${details ? section('details', 'Event details', `
     <div class="details-stationery">
       <div class="invitation-card" data-reveal>
-        <img src="IMG_5659.jpeg" alt="Holy Name Cathedral watercolor" style="width:100%;height:auto;display:block;margin:0 auto 1.25rem;">
+        ${stationery('villa')}
         <p class="event-date"><time datetime="${e(content.date)}">${fullDate}</time></p>
         <p class="eyebrow">The Ceremony</p>
         <h3>${e(details.ceremonyVenue)}</h3><p>${e(details.ceremonyAddress)}</p>
         <p>4:00 PM</p>
-        <a class="button" href="${httpsUrl(details.ceremonyDirectionsUrl)}">Get directions</a>
+        ${details.ceremonyDirectionsUrl ? `<a class="button" href="${httpsUrl(details.ceremonyDirectionsUrl)}">Get directions</a>` : `<p class="eyebrow">Sample venue · Directions provided on real invitations</p>`}
       </div>
       <div class="invitation-card" data-reveal>
-        <img src="IMG_5658.jpeg" alt="Beau Château watercolor" style="width:100%;height:auto;display:block;margin:0 auto 1.25rem;">
+        <img src="images/villa.webp" alt="Fictional wedding estate" style="width:100%;height:auto;display:block;margin:0 auto 1.25rem;">
         <p class="eyebrow">The Reception</p>
         <h3>${e(details.venue)}</h3><p>${e(details.address)}</p>
         <p>${e(details.reception)}</p>
@@ -302,12 +301,12 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
   ${content.footerPhoto ? `<figure class="footer-photo">${image(content.footerPhoto)}</figure>` : ''}
   <div class="wrap footer-inner">
     <div><a class="monogram" href="#top" aria-label="${monogramLabel}">${initials}</a><p>${shortDate} · ${e(content.location)}</p>${details ? `<p>${e(details.venue)}</p>` : ''}</div>
-    <div id="contact"><h2>Contact us</h2><p>For any wedding-related questions, please reach out to us.</p><p>Alexandro Daniel Soto<br><a class="text-link" href="tel:+16306993491">(630) 699-3491</a></p><p>Leidy Sandra Gomez<br><a class="text-link" href="tel:+16308633120">(630) 863-3120</a></p></div>
+    <div id="contact"><h2>Contact us</h2><p>For wedding questions, contact your hosts.</p><p>Elena Voss · Julian Hart</p><p>Sample invitation — no real contact details.</p></div>
     ${content.envelope ? '<button class="text-link replay-gate" type="button" hidden>Replay envelope</button>' : ''}
     <a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
-${content.envelope && content.music ? '<audio id="invitation-audio" src="atlasaudio-emotional-wedding-645985.mp3" loop preload="none"></audio>' : ''}
+${content.envelope && content.music ? '<audio id="invitation-audio" src="invitation.mp3" loop preload="none"></audio>' : ''}
 </body>
 </html>
 `;
