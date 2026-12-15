@@ -23,6 +23,30 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Check out TikTok demo v2
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: '1fdd7a1f44742dcee78e7ab78eb751b091655e12'
+          path: _demo-source
+          persist-credentials: false
+      - name: Build and verify separate demo
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          (cd _demo-source && npm run build)
+          mkdir -p dist/demo-v2
+          cp -a _demo-source/dist/. dist/demo-v2/
+          for asset in site.css site.js download.MOV atlasaudio-emotional-wedding-645985.mp3; do
+            cmp "dist/$asset" "dist/demo-v2/$asset"
+          done
+          grep -q 'Adrian James' dist/demo-v2/index.html
+          grep -q 'Lucia Marie' dist/demo-v2/index.html
+          grep -q 'download.MOV#t=0.001' dist/demo-v2/index.html
+          grep -q 'src="atlasaudio-emotional-wedding-645985.mp3"' dist/demo-v2/index.html
+          if grep -Eiq 'Alexandro|Leidy|Dominican University|Holy Name Cathedral|Beau Château|16306993491|16308633120|2028-06-09' dist/demo-v2/index.html dist/demo-v2/wedding.ics; then exit 1; fi
+          for asset in A7763E1B-0660-4139-816C-4C136FF8ABF8.png IMG_5658.jpeg IMG_5659.jpeg images/IMG_2802.jpeg images/IMG_5665.jpeg images/FFE622C3-E69F-439A-859C-C039A228F255.jpeg; do
+            test ! -e "dist/demo-v2/$asset"
+          done
       - name: Upload built site
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
