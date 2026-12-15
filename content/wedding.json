@@ -1,54 +1,54 @@
 {
   "sample": true,
   "couple": [
-    "Alexandro Daniel",
-    "Leidy Sandra"
+    "Adrian James",
+    "Lucia Marie"
   ],
-  "date": "2028-06-09",
-  "timeZone": "America/Chicago",
-  "location": "Alsip, Illinois",
+  "date": "2028-10-13",
+  "timeZone": "America/New_York",
+  "location": "Hudson Valley, New York",
   "welcome": "The best moments are the ones we share. We can’t wait to gather our favorite people for a weekend of good food, good wine, and dancing under the stars.",
   "hero": {
-    "src": "A7763E1B-0660-4139-816C-4C136FF8ABF8.png",
-    "alt": "Alex and Leidy with their daughter in warm sunlight beside a vintage car"
+    "src": "images/formal-hero.webp",
+    "alt": "A fictional couple in elegant evening attire"
   },
   "story": {
     "title": "Our Love Story",
     "paragraphs": [
-      "Our story began at Dominican University, where I was studying Nursing and Alex was studying Information Technology. One day, Alex was in the hallway of the university dorms with one of my friends, and she introduced us to each other. Little did we know that this simple introduction would change our lives forever.",
-      "From that day on, he would walk me to class, and we would always sit next to each other in the class we shared. Almost a year after we first met, Alex finally asked me out on a date.",
-      "Our first date was at the Shedd Aquarium in Chicago, and just a month later, Alex asked me to be his girlfriend. Of course, I said yes! We’ve been inseparable ever since.",
-      "After three years of dating, Alex got down on one knee and asked me to marry him in December 2025. Almost a year later, we welcomed our beautiful baby girl into the world, making our story even more special and turning the two of us into a family of three.",
-      "We are beyond excited to become husband and wife, watch our little family grow, and spend a lifetime creating unforgettable memories together.",
-      "Our forever is just beginning, we can’t wait to share this special moment with each of you."
+      "Our story began at a little bookshop in the city, where we were both looking for something new to read. A mutual friend introduced us, and we spent the rest of the afternoon talking about our favorite books. Little did we know that this simple introduction would change our lives forever.",
+      "From that day on, we would meet for coffee and spend hours exploring the city together. Eventually, Adrian asked Lucia out on a date.",
+      "Our first date was a lovely dinner at a small neighborhood restaurant, and just a month later, we made it official. We’ve been inseparable ever since.",
+      "After several years of dating, Adrian got down on one knee and asked Lucia to marry him on a weekend getaway. It was a moment we will treasure forever.",
+      "We are beyond excited to become husband and wife, build a life together, and spend a lifetime creating unforgettable memories.",
+      "Our forever is just beginning, and we can’t wait to share this special moment with each of you."
     ],
     "photo": {
-      "src": "images/IMG_5665.jpeg",
-      "alt": "Alex and Leidy at their Dominican University graduation"
+      "src": "images/hero.webp",
+      "alt": "A fictional couple sharing a romantic moment"
     }
   },
   "details": {
-    "venue": "Beau Château Banquets & Events",
-    "address": "11535 S Cicero Ave, Alsip, IL 60803",
-    "ceremony": "Ceremony at 4:00 PM at Holy Name Cathedral.",
+    "venue": "The Lantern Conservatory",
+    "address": "Rhinebeck, NY 12572",
+    "ceremony": "Ceremony at 4:00 PM at Rosewood Chapel.",
     "reception": "Reception from 6:00 PM to midnight.",
     "dressCode": "Black tie. We invite guests to wear a tuxedo or an evening gown.",
-    "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Beau+Chateau%2C+11535+S+Cicero+Ave%2C+Alsip%2C+IL+60803",
-    "ceremonyVenue": "Holy Name Cathedral",
-    "ceremonyAddress": "730 N Wabash Ave, Chicago, IL 60611",
-    "ceremonyDirectionsUrl": "https://www.google.com/maps/search/?api=1&query=Holy+Name+Cathedral+730+N+Wabash+Ave+Chicago"
+    "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Rhinebeck%2C+NY",
+    "ceremonyVenue": "Rosewood Chapel",
+    "ceremonyAddress": "Rhinebeck, NY 12572",
+    "ceremonyDirectionsUrl": "https://www.google.com/maps/search/?api=1&query=Rhinebeck%2C+NY"
   },
   "schedule": [
     {
       "time": "4:00 PM",
       "title": "The ceremony",
-      "description": "Join us as we exchange vows at Holy Name Cathedral.",
+      "description": "Join us as we exchange vows at Rosewood Chapel.",
       "art": "rings"
     },
     {
       "time": "6:00 PM",
       "title": "The reception",
-      "description": "Celebrate with us at Beau Château.",
+      "description": "Celebrate with us at The Lantern Conservatory.",
       "art": "coupe"
     },
     {
@@ -72,27 +72,27 @@
       "alt": "White calla lilies rest on pale linen"
     },
     {
-      "src": "images/IMG_2802.jpeg",
-      "alt": "A favorite memory of Alex and Leidy"
+      "src": "images/elevator-portrait.webp",
+      "alt": "A romantic moment in an ornate elevator"
     },
     {
-      "src": "images/FFE622C3-E69F-439A-859C-C039A228F255.jpeg",
-      "alt": "A favorite memory of Alex and Leidy"
+      "src": "images/olive-grove.webp",
+      "alt": "A quiet moment in a sunlit grove"
     }
   ],
   "travel": [
     {
       "title": "Plan your trip",
-      "description": "The ceremony is in downtown Chicago and the reception is in Alsip. Allow extra time for travel between venues."
+      "description": "The ceremony and reception are in the Hudson Valley. Allow extra time for travel between venues."
     }
   ],
   "party": [
     {
-      "name": "Laura",
+      "name": "Amelia",
       "role": "Maid of honor"
     },
     {
-      "name": "Mauro",
+      "name": "Oliver",
       "role": "Best man"
     }
   ],
@@ -103,7 +103,7 @@
     },
     {
       "question": "When should I arrive?",
-      "answer": "The ceremony begins at 4:00 PM at Holy Name Cathedral. The reception begins at 6:00 PM at Beau Château."
+      "answer": "The ceremony begins at 4:00 PM at Rosewood Chapel. The reception begins at 6:00 PM at The Lantern Conservatory."
     },
     {
       "question": "Is there parking at the venue?",
@@ -130,8 +130,8 @@
   "envelope": true,
   "music": true,
   "event": {
-    "start": "2028-06-09T16:00:00-05:00",
-    "end": "2028-06-10T00:00:00-05:00",
+    "start": "2028-10-13T16:00:00-04:00",
+    "end": "2028-10-14T00:00:00-04:00",
     "countdown": true
   },
   "localGuide": [
@@ -142,7 +142,7 @@
     },
     {
       "title": "While you’re here",
-      "description": "Try a walk through the nearby forest preserves or spend a day exploring Chicago’s museums and lakefront.",
+      "description": "Try a walk through the nearby nature preserves or spend a day exploring Hudson Valley’s galleries and riverfront.",
       "art": "estate"
     }
   ],
@@ -173,26 +173,26 @@
   },
   "airports": [
     {
-      "name": "Chicago Midway (MDW)",
-      "note": "The closer of Chicago’s two major airports to Alsip."
+      "name": "Albany International (ALB)",
+      "note": "Allow time for travel to the Hudson Valley."
     },
     {
-      "name": "Chicago O’Hare (ORD)",
-      "note": "A larger hub with more flight options. Allow extra travel time."
+      "name": "New York Stewart International (SWF)",
+      "note": "Another option for regional flights."
     }
   ],
   "hotels": [
     {
-      "name": "Alsip",
-      "note": "Start here for a stay close to the venue."
+      "name": "Rhinebeck",
+      "note": "Start here for a stay close to the venues."
     },
     {
-      "name": "Oak Lawn",
+      "name": "Hudson",
       "note": "A nearby option with restaurants and shops."
     },
     {
-      "name": "Tinley Park",
-      "note": "Another convenient base in the southwest suburbs."
+      "name": "Kingston",
+      "note": "Another convenient base in the Hudson Valley."
     }
   ]
 }

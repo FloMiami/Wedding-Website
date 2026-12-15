@@ -36,7 +36,7 @@ const initials = firstLetters.join(' <i>&amp;</i> ');
 const monogramLabel = firstLetters.join(' &amp; ') + ', ' + couple + ' home';
 
 function imagePath(photo) {
-  if (photo.src !== 'A7763E1B-0660-4139-816C-4C136FF8ABF8.png' && !/^images\/(?:ornaments\/)?[\w-]+\.(avif|webp|jpg|jpeg|png)$/i.test(photo.src)) {
+  if (!/^images\/(?:ornaments\/)?[\w-]+\.(avif|webp|jpg|jpeg|png)$/i.test(photo.src)) {
     throw new Error('Photo paths must point to an image inside public/images');
   }
   return e(photo.src);
@@ -220,7 +220,7 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
   ${details ? section('details', 'Event details', `
     <div class="details-stationery">
       <div class="invitation-card" data-reveal>
-        <img src="IMG_5659.jpeg" alt="Holy Name Cathedral watercolor" style="width:100%;height:auto;display:block;margin:0 auto 1.25rem;">
+        <img src="images/demo-chapel.svg" alt="Rosewood Chapel illustration" style="width:100%;height:auto;display:block;margin:0 auto 1.25rem;">
         <p class="event-date"><time datetime="${e(content.date)}">${fullDate}</time></p>
         <p class="eyebrow">The Ceremony</p>
         <h3>${e(details.ceremonyVenue)}</h3><p>${e(details.ceremonyAddress)}</p>
@@ -228,7 +228,7 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
         <a class="button" href="${httpsUrl(details.ceremonyDirectionsUrl)}">Get directions</a>
       </div>
       <div class="invitation-card" data-reveal>
-        <img src="IMG_5658.jpeg" alt="Beau Château watercolor" style="width:100%;height:auto;display:block;margin:0 auto 1.25rem;">
+        <img src="images/demo-conservatory.svg" alt="The Lantern Conservatory illustration" style="width:100%;height:auto;display:block;margin:0 auto 1.25rem;">
         <p class="eyebrow">The Reception</p>
         <h3>${e(details.venue)}</h3><p>${e(details.address)}</p>
         <p>${e(details.reception)}</p>
@@ -302,7 +302,7 @@ ${content.envelope ? `<dialog id="invitation-gate" aria-labelledby="gate-title" 
   ${content.footerPhoto ? `<figure class="footer-photo">${image(content.footerPhoto)}</figure>` : ''}
   <div class="wrap footer-inner">
     <div><a class="monogram" href="#top" aria-label="${monogramLabel}">${initials}</a><p>${shortDate} · ${e(content.location)}</p>${details ? `<p>${e(details.venue)}</p>` : ''}</div>
-    <div id="contact"><h2>Contact us</h2><p>For any wedding-related questions, please reach out to us.</p><p>Alexandro Daniel Soto<br><a class="text-link" href="tel:+16306993491">(630) 699-3491</a></p><p>Leidy Sandra Gomez<br><a class="text-link" href="tel:+16308633120">(630) 863-3120</a></p></div>
+    <div id="contact"><h2>Contact us</h2><p>For any wedding-related questions, please reach out to us.</p><p>Adrian James Vale<br><a class="text-link" href="tel:+18455550101">(845) 555-0101</a></p><p>Lucia Marie Bennett<br><a class="text-link" href="tel:+18455550102">(845) 555-0102</a></p></div>
     ${content.envelope ? '<button class="text-link replay-gate" type="button" hidden>Replay envelope</button>' : ''}
     <a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
   </div>
